@@ -3,7 +3,7 @@
 const API='https://script.google.com/macros/s/AKfycbzf4xeKRbrvzJhJTNFQfovGG77lmbzHHQz9iyvnLd4jeaIMsBU6urc1UngdUVHqYcvOJA/exec';
 
 const PLAYERS=['Kasper','Tom','Wesley','Michelle','Leonie','Menno','Merel','Jeroen','Jesse','Charlotte'];
-const NAMES=[['SWEATY','BALLS'],['ROLLS ON','FIRE'],['EXPLOSIVE','PACKAGE']];
+const NAMES=[['SWEATY','BALLS?'],['ROLLS ON','FIRE?'],['EXPLOSIVE','PACKAGE?']];
 // New choices can be added at the END of a list; saved fighters keep working
 const OPTIONS={
   gender:['Man','Vrouw'],
@@ -31,7 +31,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 const title=document.querySelector('h1');
 let current=0,size=0;
 function writeName(i){
-  title.innerHTML=NAMES[i].map(part=>`<span style="display:table;margin:0 auto;white-space:nowrap">${part}?</span>`).join('');
+  title.innerHTML=NAMES[i].map(part=>`<span style="display:table;margin:0 auto;white-space:nowrap">${part}</span>`).join('');
 }
 // one font size that fits every name, so the page does not jump when the name changes
 function fitNames(){
