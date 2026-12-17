@@ -354,6 +354,33 @@ $('enter').onclick=()=>{$('gate').remove();$('sound').hidden=false;startSound();
 $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊':'🔇';if(ac)soundOn?ac.resume():ac.suspend()};
 document.addEventListener('visibilitychange',()=>{if(ac&&soundOn)document.hidden?ac.suspend():ac.resume()});
 </script>
+  <style>
+#courage{-webkit-appearance:none;appearance:none;background:transparent;display:block;width:calc(100% - 16px);height:76px;margin:14px auto 0;cursor:pointer;touch-action:none}
+#courage::-webkit-slider-runnable-track{height:24px;border-radius:20px;border:3px solid #fff1d0;background:linear-gradient(90deg,#4caf1f,#ffd000,#ff7a00,#e3170a,#7a0500)}
+#courage::-webkit-slider-thumb{-webkit-appearance:none;width:72px;height:72px;margin-top:-27px;border:0;background:var(--pepper) center/contain no-repeat;filter:drop-shadow(0 4px 4px #000)}
+#courage::-moz-range-track{height:18px;border-radius:20px;border:3px solid #fff1d0;background:linear-gradient(90deg,#4caf1f,#ffd000,#ff7a00,#e3170a,#7a0500)}
+#courage::-moz-range-thumb{width:72px;height:72px;border:0;border-radius:0;background:var(--pepper) center/contain no-repeat}
+#pepper-row{min-height:2.6rem;text-align:center;font-size:1.8rem;letter-spacing:4px}
+</style>
+<script>
+(()=>{
+  const slider=document.getElementById('courage');
+  if(!slider)return;
+  const row=document.createElement('div');
+  row.id='pepper-row';row.setAttribute('aria-hidden','true');
+  slider.after(row);
+  const colors=['#4caf1f','#ffd000','#ff7a00','#e3170a','#8f0600'];
+  function update(){
+    const level=+slider.value;
+    const flames=level>2?'<path d="M14 62C2 50 8 40 14 32C14 42 20 44 22 40C28 50 26 60 14 62Z" fill="#ff7a00" stroke="#ffd000" stroke-width="2"/>':'';
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${flames}<path d="M40 16C56 18 56 34 46 46C36 58 20 62 8 56C24 52 30 42 30 30C30 20 34 16 40 16Z" fill="${colors[level]}" stroke="#2a0d08" stroke-width="4" stroke-linejoin="round"/><path d="M38 17C38 9 42 5 50 4" fill="none" stroke="#2b8a3e" stroke-width="6" stroke-linecap="round"/><path d="M47 26Q49 34 43 41" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/></svg>`;
+    slider.style.setProperty('--pepper',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+    row.textContent='🌶️'.repeat(level+1);
+  }
+  slider.addEventListener('input',update);
+  update();
+})();
+</script>
 <script src="fighters.js"></script>
 </body>
 </html>
