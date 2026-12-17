@@ -375,7 +375,6 @@ document.addEventListener('visibilitychange',()=>{if(ac&&soundOn)document.hidden
     const flames=level>2?'<path d="M14 62C2 50 8 40 14 32C14 42 20 44 22 40C28 50 26 60 14 62Z" fill="#ff7a00" stroke="#ffd000" stroke-width="2"/>':'';
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${flames}<path d="M40 16C56 18 56 34 46 46C36 58 20 62 8 56C24 52 30 42 30 30C30 20 34 16 40 16Z" fill="${colors[level]}" stroke="#2a0d08" stroke-width="4" stroke-linejoin="round"/><path d="M38 17C38 9 42 5 50 4" fill="none" stroke="#2b8a3e" stroke-width="6" stroke-linecap="round"/><path d="M47 26Q49 34 43 41" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/></svg>`;
     slider.style.setProperty('--pepper',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
-    row.textContent='🌶️'.repeat(level+1);
   }
   slider.addEventListener('input',update);
   update();
