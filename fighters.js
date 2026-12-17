@@ -20,11 +20,18 @@ const OPTIONS={
 const LABELS={gender:'Versie',skin:'Huid',hair:'Kapsel',color:'Haarkleur',face:'Gezicht',outfit:'Outfit',hat:'Hoofd',item:'Attribuut',bg:'Decor',motto:'Lijfspreuk'};
 const BACKGROUNDS=[['#ffd000','#ff7a00','#a80d03'],['#ff7a00','#c8190f','#2a0303'],['#e8fbff','#5cc8f0','#123a78'],['#f2ff8a','#5fd12a','#0d3b12'],['#ff5fd2','#7a2bd9','#140a33']];
 
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+  const toTop=()=>scrollTo(0,0);
+  toTop();
+  addEventListener('load',()=>setTimeout(toTop,0));
+  addEventListener('pageshow',toTop);
+  document.getElementById('enter')?.addEventListener('click',toTop);
+  
 /* ---------- rotating code name ---------- */
 const title=document.querySelector('h1');
 let current=0,size=0;
 function writeName(i){
-  title.innerHTML=NAMES[i].map(part=>`<span style="display:table;margin:0 auto;white-space:nowrap">${part}</span>`).join('');
+  title.innerHTML=NAMES[i].map(part=>`<span style="display:table;margin:0 auto;white-space:nowrap">${part}?</span>`).join('');
 }
 // one font size that fits every name, so the page does not jump when the name changes
 function fitNames(){
@@ -261,8 +268,8 @@ async function makeCard(f){
   const c=document.createElement('canvas');c.width=720;c.height=1000;const g=c.getContext('2d');
   const [a,b,d]=background(f),fill=g.createRadialGradient(360,450,40,360,450,640);
   fill.addColorStop(0,a);fill.addColorStop(.5,b);fill.addColorStop(1,d);g.fillStyle=fill;g.fillRect(0,0,720,1000);
-  const art=new Image();art.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(draw(f).replace('<svg ','<svg width="756" height="876" '));
-  await art.decode();g.drawImage(art,-18,70,756,876);
+  const art=new Image(),ready=new Promise((done,fail)=>{art.onload=done;art.onerror=fail});art.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(draw(f).replace('<svg ','<svg width="756" height="876" '));
+  await ready;g.drawImage(art,-18,70,756,876);
   g.textAlign='center';g.lineJoin='round';
   const write=(text,y,size,color)=>{g.font=`${size}px Bangers,Impact,sans-serif`;while(g.measureText(text).width>660&&size>20){size-=4;g.font=`${size}px Bangers,Impact,sans-serif`}g.lineWidth=size/6;g.strokeStyle='#140404';g.strokeText(text,360,y);g.fillStyle=color;g.fillText(text,360,y)};
   g.fillStyle='#140404';g.fillRect(0,850,720,150);
@@ -274,8 +281,11 @@ async function makeCard(f){
 function savePng(canvas,filename){
   canvas.toBlob(async blob=>{
     const file=new File([blob],filename,{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer: coarse)').matches){try{await navigator.share({files:[file]})}catch{}return}
-    const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=filename;link.click();
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer: coarse)').matches){
+      try{await navigator.share({files:[file]});return}catch(e){if(e.name=='AbortError')return}
+    }
+    const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=filename;
+    document.body.append(link);link.click();link.remove();
   });
 }
 const download=async f=>savePng(await makeCard(f),'vechter-'+f.player.toLowerCase()+'.png');
