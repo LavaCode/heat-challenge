@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Geheim dossier 🌶️</title>
+<meta property="og:title" content="Geheim dossier 🔥">
+<meta property="og:description" content="Er komt iets heets aan. Durf jij?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--black:#140404;--red:#e3170a;--orange:#ff7a00;--yellow:#ffd000;--cream:#fff1d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--cream);font-family:'Special Elite',monospace;overflow-x:hidden;line-height:1.55}
+canvas#sparks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:6;opacity:.18;background-image:radial-gradient(#000 1px,transparent 1.6px);background-size:5px 5px}
+h1,h2,.btn{font-family:'Bangers',Impact,sans-serif;letter-spacing:.04em;font-weight:400}
+
+.hero{min-height:100vh;min-height:100svh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:64px 16px 120px}
+.sunburst{position:absolute;width:260vmax;height:260vmax;left:50%;top:50%;margin:-130vmax;background:repeating-conic-gradient(var(--red) 0 9deg,#a80d03 9deg 18deg);animation:spin 60s linear infinite}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle,transparent 25%,rgba(20,4,4,.55) 70%,var(--black))}
+.hero>*:not(.sunburst){position:relative;z-index:2}
+.kicker{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.25em;background:var(--black);color:var(--yellow);padding:6px 14px;transform:rotate(-2deg);font-size:clamp(.75rem,3vw,1rem)}
+h1{font-size:clamp(4rem,21vw,13rem);line-height:.86;margin:18px 0 4px;color:var(--yellow);-webkit-text-stroke:3px var(--black);text-shadow:5px 5px 0 var(--orange),10px 10px 0 var(--black);animation:heat 2.4s ease-in-out infinite}
+h1 span{display:block}
+.ball{width:min(52vw,230px);margin:4px 0;animation:wobble 1.6s ease-in-out infinite;cursor:pointer;background:none;border:0}
+.ball svg{width:100%;overflow:visible;display:block}
+.drop{animation:drip 1.8s ease-in infinite}
+.ball.startled{animation:shake .1s linear infinite}
+.subline{font-family:'Anton',sans-serif;font-size:clamp(1.2rem,5.5vw,2rem);text-transform:uppercase;text-shadow:2px 2px 0 var(--black)}
+.arrow{position:absolute!important;bottom:54px;font-size:2rem;animation:bounce 1s infinite}
+
+.tape{background:var(--yellow);color:var(--black);font-family:'Anton',sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;border-block:4px solid var(--black);outline:6px solid var(--yellow);transform:rotate(-2deg) scale(1.04);position:relative;z-index:3;padding:6px 0;font-size:1.2rem}
+.tape div{display:inline-block;animation:scroll 18s linear infinite}
+.tape.reverse{transform:rotate(2deg) scale(1.04);background:var(--orange);outline-color:var(--orange)}
+.tape.reverse div{animation-direction:reverse}
+
+section{max-width:680px;margin:0 auto;padding:70px 16px;position:relative;z-index:2}
+h2{font-size:clamp(2.4rem,10vw,4rem);text-align:center;color:var(--yellow);text-shadow:4px 4px 0 var(--red);line-height:1;margin-bottom:28px}
+
+.contract{background:var(--cream);color:#2a0d05;padding:34px 22px;border:5px double #7a1d08;box-shadow:12px 12px 0 var(--red);transform:rotate(-.6deg);position:relative}
+.contract h3{font-family:'Anton',sans-serif;text-transform:uppercase;text-align:center;font-size:1.5rem;font-weight:400;margin-bottom:6px}
+.small{font-size:.8rem;text-align:center;opacity:.75}
+.article{margin-top:20px}
+.article b{display:block;color:#a80d03;font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+.redacted{background:#1a0a05;color:#1a0a05;padding:0 3px;user-select:none}
+
+.meter{margin-top:40px;text-align:center}
+.thermo{height:34px;border:4px solid var(--cream);border-radius:30px;overflow:hidden;background:#2b0b08}
+.heatFill{height:100%;width:8%;background:linear-gradient(90deg,var(--yellow),var(--orange),var(--red));background-size:200% 100%;animation:shimmer 1.5s linear infinite alternate;transition:width .4s cubic-bezier(.3,1.6,.5,1)}
+input[type=range]{width:100%;accent-color:var(--orange);margin:18px 0 8px;height:36px}
+.verdict{font-family:'Bangers',sans-serif;font-size:1.8rem;min-height:5.6rem;color:var(--yellow);display:flex;align-items:center;justify-content:center}
+
+.choices{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.btn{font-size:1.7rem;padding:14px 26px;border:4px solid var(--black);border-radius:8px;cursor:pointer;background:var(--yellow);color:var(--black);box-shadow:6px 6px 0 var(--red);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(-2px,-2px) rotate(-1deg)}
+.btn:active{transform:translate(5px,5px);box-shadow:1px 1px 0 var(--red)}
+.btn.secondary{background:var(--cream)}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.reply{text-align:center;margin-top:28px;min-height:150px}
+.stamp{display:inline-block;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(1.6rem,8vw,2.8rem);border:6px solid currentColor;padding:6px 18px;color:var(--orange);transform:rotate(-8deg);animation:stamp .45s cubic-bezier(.2,1.5,.4,1)}
+.reply p{margin-top:18px}
+
+.vault{border:4px dashed var(--yellow);padding:26px 18px;text-align:center;background:#240806}
+.lock{font-size:3.5rem;display:inline-block;animation:wobble 2s infinite}
+.vault input{font:1.3rem 'Special Elite',monospace;text-transform:uppercase;text-align:center;padding:12px;width:100%;max-width:300px;margin:16px 0;border:3px solid var(--yellow);background:var(--black);color:var(--cream)}
+.wrong{animation:shake .08s linear 6}
+#feedback{min-height:1.6em;margin-top:10px;color:var(--orange)}
+#rules{display:none}
+.rule{background:var(--cream);color:#2a0d05;border:4px solid var(--black);box-shadow:7px 7px 0 var(--orange);padding:16px 18px;margin-bottom:22px;opacity:0;animation:enter .6s forwards}
+.rule b{display:block;font-family:'Bangers',sans-serif;font-weight:400;font-size:1.7rem;color:#a80d03;line-height:1.1}
+footer{text-align:center;padding:30px 16px 60px;font-size:.85rem;opacity:.7;position:relative;z-index:2}
+body.quake{animation:shake .1s linear 8}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes heat{50%{transform:skewX(-2deg) scale(1.03,.98)}}
+@keyframes wobble{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes drip{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+@keyframes shake{25%{transform:translate(-5px,2px)}75%{transform:translate(5px,-2px)}}
+@keyframes bounce{50%{transform:translateY(12px)}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes shimmer{to{background-position:100% 0}}
+@keyframes stamp{from{transform:scale(4) rotate(20deg);opacity:0}}
+@keyframes enter{from{opacity:0;transform:translateX(-60px) rotate(-4deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rule{opacity:1}canvas#sparks{display:none}}
+.prize{text-align:center}
+.trophy{font-size:6rem;display:inline-block;animation:wobble 1.4s infinite;filter:drop-shadow(0 0 22px var(--yellow))}
+.prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.prizes div{background:var(--cream);color:#2a0d05;border:4px solid var(--yellow);box-shadow:5px 5px 0 var(--red);padding:14px 4px;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:.85rem}
+.prizes span{display:block;font-size:2.4rem;animation:bounce 1.2s infinite}
+.name-form input{font:1.2rem 'Special Elite',monospace;text-align:center;padding:12px;width:100%;max-width:320px;margin:16px 0;border:3px solid var(--yellow);background:var(--black);color:var(--cream)}
+.name-form a{color:var(--yellow)}
+#gate{position:fixed;inset:0;z-index:20;background:radial-gradient(circle,#5c0b04,var(--black) 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:20px}
+#gate .flame{font-size:6rem;animation:wobble .7s infinite}
+#gate p{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.5rem}
+#sound{position:fixed;right:12px;bottom:12px;z-index:10;width:52px;height:52px;border-radius:50%;border:3px solid var(--black);background:var(--yellow);font-size:1.5rem;cursor:pointer}
+/* heat meter effects */
+#heat{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;transition:opacity .4s}
+#glow{position:absolute;inset:0;transition:box-shadow .5s;animation:breathe .9s ease-in-out infinite}
+#flames{position:absolute;left:0;right:0;bottom:0;height:34vh;display:flex;align-items:flex-end;transform:translateY(105%);transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+#flames i{flex:1;margin:0 -3vw;height:var(--h);background:linear-gradient(to top,var(--red),var(--orange) 55%,var(--yellow));border-radius:50% 50% 30% 30%/80% 80% 20% 20%;opacity:.85;transform-origin:bottom;animation:flicker var(--d) ease-in-out infinite alternate}
+.sweat{position:absolute;top:-40px;animation:fall linear forwards}
+#alarm{position:absolute;top:16%;left:50%;width:max-content;transform:translateX(-50%) rotate(-7deg);font:clamp(2.6rem,13vw,6rem) 'Bangers',Impact,sans-serif;color:var(--yellow);-webkit-text-stroke:2px var(--black);text-shadow:5px 5px 0 var(--red);display:none}
+.n4 #alarm{display:block;animation:pulse .5s ease-in-out infinite alternate}
+.meter{transition:transform .3s}
+.n2 .thermo{animation:shake .5s linear infinite}
+.n3 .thermo{animation:shake .2s linear infinite;box-shadow:0 0 22px var(--orange)}
+.n4 .thermo{animation:shake .09s linear infinite;box-shadow:0 0 40px var(--yellow)}
+#face{font-size:5rem;line-height:1.2;transition:transform .3s cubic-bezier(.3,2,.5,1)}
+@keyframes breathe{50%{opacity:.55}}
+@keyframes flicker{to{transform:scaleY(1.45) skewX(7deg)}}
+@keyframes fall{to{transform:translateY(110vh)}}
+@keyframes pulse{to{transform:translateX(-50%) rotate(5deg) scale(1.12)}}
+/* no sideways panning on phones */
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+.tape-wrap{overflow:hidden;padding:22px 0;margin:-22px 0;position:relative;z-index:3}
+input[type=range]{display:block;width:calc(100% - 32px);margin:18px auto 8px;touch-action:none}
+</style>
+</head>
+<body>
+<div id="gate">
+  <span class="flame" aria-hidden="true">🔥</span>
+  <p>Waarschuwing:<br>hierna wordt het heet</p>
+  <button class="btn" id="enter">IK DURF TE KIJKEN</button>
+  <p style="font-size:1rem">🔊 Zet je geluid aan</p>
+</div>
+<button id="sound" hidden aria-label="Geluid aan of uit">🔊</button>
+
+<div id="heat" aria-hidden="true"><div id="glow"></div><div id="flames"></div><div id="alarm">MAYDAY!! 🚒</div></div>
+
+<canvas id="sparks" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="sunburst" aria-hidden="true"></div>
+  <p class="kicker">Eén avond · Na het eten · Geen weg terug</p>
+  <h1><span>SWEATY</span><span>BALLS</span></h1>
+  <button class="ball" id="ball" aria-label="Raak de bal niet aan">
+    <svg viewBox="0 0 200 200">
+      <path fill="#ffd000" stroke="#140404" stroke-width="5" stroke-linejoin="round" d="M100 2C115 30 135 30 140 12C150 40 185 55 178 100C195 92 196 80 196 80C205 150 160 196 100 196S-5 150 4 80C10 100 24 100 24 100C10 55 55 50 55 18C68 40 85 35 100 2Z"/>
+      <circle cx="100" cy="116" r="68" fill="#b8650f" stroke="#140404" stroke-width="6"/>
+      <g fill="#8a4706"><circle cx="65" cy="90" r="5"/><circle cx="135" cy="145" r="6"/><circle cx="88" cy="165" r="4"/><circle cx="142" cy="88" r="4"/><circle cx="55" cy="135" r="4"/><circle cx="108" cy="62" r="4"/></g>
+      <g stroke="#140404" stroke-width="6" stroke-linecap="round" fill="none"><path d="M60 82l26 12M140 82l-26 12"/></g>
+      <g fill="#fff" stroke="#140404" stroke-width="4"><circle cx="76" cy="108" r="14"/><circle cx="124" cy="108" r="14"/></g>
+      <g fill="#140404"><circle cx="78" cy="110" r="5"/><circle cx="122" cy="110" r="5"/></g>
+      <path d="M68 150q8-14 16 0t16 0t16 0t16 0" fill="none" stroke="#140404" stroke-width="6" stroke-linecap="round"/>
+      <g fill="#8fe3ff" stroke="#140404" stroke-width="3">
+        <path class="drop" d="M42 70q14 20 0 24t0-24z"/>
+        <path class="drop" style="animation-delay:.6s" d="M160 80q14 20 0 24t0-24z"/>
+        <path class="drop" style="animation-delay:1.2s" d="M118 52q12 17 0 21t0-21z"/>
+      </g>
+    </svg>
+  </button>
+  <p class="subline" id="shout">Er komt iets heets aan…</p>
+  <p class="kicker" style="margin-top:14px">🏆 Er is een PRIJS te winnen! 🏆</p>
+  <p class="arrow" aria-hidden="true">▼</p>
+</header>
+
+<div class="tape-wrap"><div class="tape" aria-hidden="true"><div></div></div></div>
+
+<section class="prize">
+  <span class="trophy" aria-hidden="true">🏆</span>
+  <h2>PRIJS TE WINNEN!</h2>
+  <p>Niet zomaar een prijs. Een prijs waar je voor moet zweten.</p>
+  <div class="prizes">
+    <div><span aria-hidden="true">🎁</span>Streng geheim</div>
+    <div><span aria-hidden="true" style="animation-delay:.2s">👑</span>Eeuwige roem</div>
+    <div><span aria-hidden="true" style="animation-delay:.4s">❓</span>Verdien het maar</div>
+  </div>
+</section>
+
+<section>
+  <h2>HET CONTRACT</h2>
+  <div class="contract">
+    <h3>Verklaring van Vrijwillige Verhitting</h3>
+    <p class="small">Dossier nr. 🌶️-005 · Streng geheim · Handtekening niet nodig, lef wel</p>
+    <p class="article">Ondergetekende (die niets hoeft te ondertekenen), hierna te noemen <em>“de Dappere”</em>, verklaart het volgende:</p>
+    <p class="article"><b>Artikel 1 · Eigen keuze</b>Ik bepaal helemaal zelf óf ik meedoe. Toekijken en lachen mag ook.</p>
+    <p class="article"><b>Artikel 2 · Eigen grens</b>Ik bepaal zelf tot hoever ik ga. Stoppen mag op elk moment, zonder uitleg. Allergie, gevoelige maag, hartklachten, astma of zwanger? Dat fluister ik vooraf bij de gastheer.</p>
+    <p class="article"><b>Artikel 3 · Eigen risico</b>Meedoen is volledig op eigen risico. De gastheer is niet aansprakelijk voor zweetaanvallen, rode oren, tranen, hikken, grootspraak achteraf of spijt de volgende ochtend.</p>
+    <p class="article"><b>Artikel 4 · Onbekende hitte</b>Niemand weet hoe heet deze test precies gaat worden. Ook de gastheer niet. Het kan meevallen. Het kan ook <em>helemaal niet</em> meevallen.</p>
+    <p class="article"><b>Artikel 5 · Geheimhouding</b>De spelregels zijn <span class="redacted" aria-label="geheim">xxxxxxxxxxx</span>. Er is <span class="redacted" aria-label="geheim">xxxxxxxx</span> en wie <span class="redacted" aria-label="geheim">xxxxxxxxxxxxx</span> wint een <span class="redacted" aria-label="geheim">xxxxxxxxxx</span>.</p>
+    <p class="article"><b>Artikel 6 · Geen garanties</b>De gastheer is géén keukenheld. Dat maakt het alleen maar spannender.</p>
+  </div>
+</section>
+
+<div class="tape-wrap"><div class="tape reverse" aria-hidden="true"><div></div></div></div>
+
+<section>
+  <h2>HOE STOER BEN JIJ?</h2>
+  <p style="text-align:center">Schuif eerlijk. Niemand kijkt mee. Denken we.</p>
+  <div class="meter">
+    <div id="face" aria-hidden="true">🙂</div>
+    <div class="thermo"><div class="heatFill" id="heatFill"></div></div>
+    <input type="range" id="courage" min="0" max="4" value="0" aria-label="Jouw lef">
+    <p class="verdict" id="verdict" aria-live="polite">🥒 Ik vind paprika al spannend</p>
+  </div>
+</section>
+
+<section>
+  <h2>WAT WORDT HET?</h2>
+  <div class="choices">
+    <button class="btn" id="join">🔥 IK DURF!</button>
+    <button class="btn secondary" id="watch">👀 IK KIJK WEL</button>
+  </div>
+  <div class="reply" id="reply" aria-live="polite"></div>
+</section>
+
+<section>
+  <h2>TOP SECRET</h2>
+  <div class="vault" id="vault">
+    <span class="lock" aria-hidden="true">🔒</span>
+    <p>De spelregels zitten achter slot en grendel.<br>De code hoor je pas op de avond zelf.</p>
+    <form id="form">
+      <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GEHEIME CODE" aria-label="Geheime code"><br>
+      <button class="btn">KRAAK DE KLUIS</button>
+    </form>
+    <p id="feedback" aria-live="assertive"></p>
+  </div>
+  <div id="rules"></div>
+</section>
+
+<footer>Slaap lekker. Als dat nog lukt.<br>Afzeggen mag. We onthouden het wel. 😈</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const MAIL=''; // old
+const ACCESS_KEY=''; // old
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.querySelectorAll('.tape div').forEach(d=>d.textContent='⚠ GEVAAR: HEET 🌶️ NIET VOOR WATJES 🔥 ZWEET GEGARANDEERD 💦 '.repeat(8));
+
+// sparks and peppers
+const c=$('sparks'),x=c.getContext('2d');let W,H,p=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+addEventListener('resize',resize);resize();
+const spawn=(o={})=>Object.assign({x:Math.random()*W,y:H+20,vx:(Math.random()-.5)*.8,vy:-(.6+Math.random()*2),r:1+Math.random()*3,pepper:Math.random()<.04,a:Math.random()*6},o);
+for(let i=0;i<70;i++)p.push(spawn({y:Math.random()*H}));
+function draw(){
+  x.clearRect(0,0,W,H);
+  p.forEach((v,i)=>{
+    v.x+=v.vx;v.y+=v.vy;v.a+=.02;
+    if(v.burst){v.vy+=.15}
+    if(v.pepper){x.save();x.translate(v.x,v.y);x.rotate(Math.sin(v.a));x.font='24px serif';x.fillText('🌶️',0,0);x.restore()}
+    else{x.fillStyle=`hsl(${15+v.r*12},100%,55%)`;x.beginPath();x.arc(v.x+Math.sin(v.a*3)*3,v.y,v.r,0,7);x.fill()}
+    if(v.y<-30||v.y>H+40){if(v.burst)p.splice(i,1);else p[i]=spawn()}
+  });
+  requestAnimationFrame(draw);
+}
+if(!reducedMotion)draw();
+function explode(){for(let i=0;i<60;i++)p.push(spawn({x:W/2,y:H*.6,vx:(Math.random()-.5)*14,vy:-Math.random()*13,burst:true,pepper:i%4==0}))}
+function quake(){document.body.classList.remove('quake');void document.body.offsetWidth;document.body.classList.add('quake');navigator.vibrate&&navigator.vibrate(150)}
+
+const shouts=['AU! Niet aanraken!','Ik zweet al…','Jij durft wel, hè?','Haal alvast adem.','Te laat. Je bent gezien.'];let n=0;
+$('ball').onclick=()=>{$('shout').textContent=shouts[n++%shouts.length];$('ball').classList.add('startled');setTimeout(()=>$('ball').classList.remove('startled'),500)};
+
+const levels=[['🥒 Ik vind paprika al spannend',8],['😅 Een scheutje sambal kan ik aan',30],['😤 Kom maar op, ik heb eerder pittig gegeten',52],['🥵 Ik voel niks (zei hij, huilend)',76],['🔥 IK BEN GEMAAKT VAN LAVA 🔥',100]];
+$('courage').oninput=e=>{const[t,w]=levels[e.target.value];$('verdict').textContent=t;$('heatFill').style.width=w+'%';level=+e.target.value;sliderSound(level);showHeat(level);if(w==100){quake();explode()}};
+
+function stamp(title,subline){$('reply').innerHTML=`<div class="stamp">${title}</div><p>${subline}</p>`}
+$('join').onclick=()=>{$('reply').innerHTML=`<form class="name-form" id="signup"><p>Zet je naam op de lijst der dapperen:</p>
+  <input id="name" required maxlength="40" placeholder="Jouw naam" aria-label="Jouw naam"><br><button class="btn">✍️ MELD MIJ AAN</button><p id="status"></p></form>`;
+  $('name').focus();
+  $('signup').onsubmit=async e=>{
+    e.preventDefault();
+    const name=$('name').value.trim();if(!name)return;
+    const btn=e.target.querySelector('button');btn.disabled=true;$('status').textContent='Versturen…';
+    try{
+      if(!ACCESS_KEY)throw 0;
+      const stop=new AbortController();setTimeout(()=>stop.abort(),12000);
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:ACCESS_KEY,name:name,subject:'🌶️ Sweaty Balls: '+name+' durft!',message:name+' doet mee!'})});
+      const d=await r.json();if(!r.ok||String(d.success)!=='true')throw 0;
+      stamp('Genoteerd!','<span id="who"></span>, je staat erop. Moedig. Misschien dom. We gaan het zien. 😈');
+      $('who').textContent=name;explode();quake();
+    }catch{
+      btn.disabled=false;
+      $('status').innerHTML='Oeps, aanmelden lukte niet. Probeer opnieuw of <a id="mailLink">stuur een mailtje</a>.';
+      $('mailLink').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Sweaty Balls: '+name+' durft!');
+    }
+  };
+};
+$('watch').onclick=()=>stamp('Toeschouwer','Heel verstandig. Jij krijgt de beste plek: vooraan bij de zwetende gezichten.<br>Van gedachten veranderen mag altijd.');
+
+// JAMMER JOH JESSE MOEHAHAHAA KARMAAAAAAAA
+const SECRET='GwQ1CCB0IiYjKmUmOyEtKTYoAiYjKmUHIyooODx0Fi4lIDZ4dDkoImVldGc+LTc5PSEuYTAkfW89IzF0YW9hLiA6dCUsbDIxOG8uIyAwdDggJjZrfWFpBiB0MSo9bD8xdCA5bDM7OCgmPiExeG8gKSExJiosImUgMSgsICw+P2FDBiohI28uICQndCIsIC4oHippJzc9Pig9bDUmMSwgKTZ0l+aK5St0MyMoP2U5MSMiYmUCMT0tKSA4dCcsOGUnOCYkYk8ZMSMibCc9Pjk8ICkxOm90bAQSKBggIGU+MW8nIyJ0OSolJ3p0EC49bCg1M28oIDE9PitlbCg1NT1pNiowJi5pJiB0PippKyk1J28kKSk/dC0gJjMhODtpICwzdCUsbDA9IG8tKWUnID0gJiF6Xhw9IzUkMSFpISQzKAEobCA4PyppPio6MCppZCoydCcoIDMxJjgsKyB0MSonbCc1OGZpISQzdCUsbCQyPC4iKSt6dAgsKSt0ISY9ICAzdCEmKCwzem8cJTEzMSUmKSkwdDgmPiExOm8hIyomIG8sPmU8MSMoLTZ0NiYjYk8QMW8GIic4ITwrLTcxKAQ7JS8zdCUsbCshOSIsPmVhdCA5bD87OissPmU5MSMibCc9Pm89KWUiISMlKStrdAsoImU2MSFpJiB0OykvJSY9MSolbAERdAAHDgkBBw0IHgB0pNDd6WteECppPDc9Pjw1CSAhIyYuKWUmOyokbCA6dCosImUxNyc9KWUzMSs7IyozMCppPCAkMT1nbAgxMT0tKTcxdCA/KTc4MTksIiExOnBpCCQ6dCIsKTcwMT0sbAo6NiM8Pyc1JionYg==';
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const k=new TextEncoder().encode($('code').value.replace(/\s/g,'').toUpperCase());
+  let t='';
+  if(k.length){const b=Uint8Array.from(atob(SECRET),(ch,i)=>ch.charCodeAt(0)^k[i%k.length]);t=new TextDecoder().decode(b)}
+  if(!t.startsWith('OK|')){
+    $('feedback').textContent='FOUT! Nieuwsgierig aagje. 🌶️';
+    $('vault').classList.remove('wrong');void $('vault').offsetWidth;$('vault').classList.add('wrong');return;
+  }
+  const r=$('rules');
+  r.innerHTML=t.slice(3).split('\n').map((l,i)=>{const[a,b]=l.split('|');return `<div class="rule" style="animation-delay:${i*.35}s"><b>${a}</b>${b}</div>`}).join('');
+  $('vault').style.display='none';r.style.display='block';explode();quake();
+};
+
+// one sound effect per slider level
+function sliderSound(n){
+  if(!ac||!soundOn)return;
+  fireVolume.gain.setTargetAtTime(.3+n*.2,ac.currentTime,.2);
+  const t=ac.currentTime;
+  if(n==0){tone(t,1400,900,.12,.25);tone(t+.15,1700,1100,.12,.25)}            // nervous squeak
+  if(n==1){tone(t,300,600,.25,.4)}                                            // rising boing
+  if(n==2){[220,330,440].forEach((f,i)=>tone(t+i*.1,f,f*1.02,.25,.4))}        // three notes
+  if(n==3){tone(t,900,120,.9,.45);tone(t+.05,930,130,.9,.3)}                  // wailing slide
+  if(n==4){                                                                   // explosion + alarm
+    tone(t,160,25,1.2,1);
+    const b=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();b.buffer=noise;f.type='lowpass';
+    f.frequency.setValueAtTime(6000,t);f.frequency.exponentialRampToValueAtTime(200,t+1.4);
+    g.gain.setValueAtTime(2,t);g.gain.exponentialRampToValueAtTime(.001,t+1.5);b.connect(f).connect(g).connect(master);b.start(t);b.stop(t+1.5);
+    for(let i=0;i<4;i++)tone(t+.3+i*.3,600,1200,.28,.2);
+  }
+}
+
+// visuals per slider level
+for(let i=0;i<14;i++){const v=document.createElement('i');v.style.cssText=`--h:${35+Math.random()*55}%;--d:${.25+Math.random()*.35}s`;$('flames').append(v)}
+let sweatTimer;
+function showHeat(n){
+  const b=document.body;b.classList.remove('n1','n2','n3','n4');if(n)b.classList.add('n'+n);
+  $('face').textContent=['🙂','😅','😰','🥵','🤯'][n];$('face').style.transform=`scale(${1+n*.12})`;
+  $('glow').style.boxShadow=`inset 0 0 ${n*45}px ${n*12}px rgba(255,${120-n*25},0,.85)`;
+  $('flames').style.transform=`translateY(${[105,85,65,40,0][n]}%)`;
+  clearInterval(sweatTimer);
+  if(n&&!reducedMotion)sweatTimer=setInterval(()=>{const d=document.createElement('span');d.className='sweat';d.textContent=n==4&&Math.random()<.5?'🌶️':'💦';
+    d.style.cssText=`left:${Math.random()*95}%;font-size:${18+Math.random()*22}px;animation-duration:${2.4-n*.35}s`;$('heat').append(d);setTimeout(()=>d.remove(),2500)},[0,600,300,150,70][n]);
+}
+// effects only show while the slider is on screen
+new IntersectionObserver(([e])=>$('heat').style.opacity=e.isIntersecting?1:0).observe($('courage'));
+
+// background audio, generated live (no files needed): heartbeat, drone and crackling fire
+let ac,master,fireVolume,noise,soundOn=true,level=0;
+function tone(t,f,end,length,vol){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+length);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+length);o.connect(g).connect(master);o.start(t);o.stop(t+length)}
+function startSound(){
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  if(navigator.audioSession)navigator.audioSession.type='playback';
+  ac=new A();ac.resume();master=ac.createGain();master.gain.value=.7;master.connect(ac.destination);
+  // ominous drone
+  const f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=380;g.gain.value=.07;f.connect(g).connect(master);
+  [55,55.6,82.4].forEach(hz=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=hz;o.connect(f);o.start()});
+  // crackle
+  const buf=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=buf.getChannelData(0);let crackle=0;
+  for(let i=0;i<d.length;i++){if(Math.random()<.0002)crackle=Math.random();d[i]=(Math.random()*2-1)*(crackle+.02);crackle*=.985}
+  const fire=ac.createBufferSource(),h=ac.createBiquadFilter(),vg=ac.createGain();fire.buffer=buf;fire.loop=true;h.type='highpass';h.frequency.value=900;vg.gain.value=.3+level*.2;fireVolume=vg;noise=buf;fire.connect(h).connect(vg).connect(master);fire.start();
+  // heartbeat with an occasional rising siren
+  let t=ac.currentTime+.1,beat=0;
+  setInterval(()=>{while(t<ac.currentTime+.4){tone(t,110,40,.18,.8);tone(t+.24,90,35,.2,.55);if(beat%12==11)tone(t,220,880,2,.07);t+=[.9,.78,.66,.54,.42][level];beat++}},100);
+}
+$('enter').onclick=()=>{$('gate').remove();$('sound').hidden=false;startSound();explode()};
+$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊':'🔇';if(ac)soundOn?ac.resume():ac.suspend()};
+document.addEventListener('visibilitychange',()=>{if(ac&&soundOn)document.hidden?ac.suspend():ac.resume()});
+</script>
+<script src="fighters.js"></script>
+</body>
+</html>
