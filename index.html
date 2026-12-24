@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Geheim dossier 🌶️</title>
-<meta property="og:title" content="Geheim dossier 🔥">
+<title>Sweaty Balls 🌶️ Durf jij?</title>
+<meta property="og:title" content="SWEATY BALLS 🔥">
 <meta property="og:description" content="Er komt iets heets aan. Durf jij?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Anton&family=Special+Elite&family=Caveat:wght@600&family=Reenie+Beanie&family=Homemade+Apple&family=Dancing+Script:wght@600&family=Nothing+You+Could+Do&family=Sacramento&family=Mansalva&display=swap" rel="stylesheet">
 <style>
 :root{--black:#140404;--red:#e3170a;--orange:#ff7a00;--yellow:#ffd000;--cream:#fff1d0}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -86,6 +86,7 @@ body.quake{animation:shake .1s linear 8}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rule{opacity:1}canvas#sparks{display:none}}
 .prize{text-align:center}
 .trophy{font-size:6rem;display:inline-block;animation:wobble 1.4s infinite;filter:drop-shadow(0 0 22px var(--yellow))}
+.prizes.one{grid-template-columns:minmax(0,200px);justify-content:center}
 .prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
 .prizes div{background:var(--cream);color:#2a0d05;border:4px solid var(--yellow);box-shadow:5px 5px 0 var(--red);padding:14px 4px;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:.85rem}
 .prizes span{display:block;font-size:2.4rem;animation:bounce 1.2s infinite}
@@ -162,19 +163,15 @@ input[type=range]{display:block;width:calc(100% - 32px);margin:18px auto 8px;tou
   <span class="trophy" aria-hidden="true">🏆</span>
   <h2>PRIJS TE WINNEN!</h2>
   <p>Niet zomaar een prijs. Een prijs waar je voor moet zweten.</p>
-  <div class="prizes">
-    <div><span aria-hidden="true">🎁</span>Streng geheim</div>
-    <div><span aria-hidden="true" style="animation-delay:.2s">👑</span>Eeuwige roem</div>
-    <div><span aria-hidden="true" style="animation-delay:.4s">❓</span>Verdien het maar</div>
-  </div>
+  <div class="prizes one"><div><span aria-hidden="true">🎁</span>Streng geheim</div></div>
 </section>
 
 <section>
   <h2>HET CONTRACT</h2>
   <div class="contract">
     <h3>Verklaring van Vrijwillige Verhitting</h3>
-    <p class="small">Dossier nr. 🌶️-005 · Streng geheim · Handtekening niet nodig, lef wel</p>
-    <p class="article">Ondergetekende (die niets hoeft te ondertekenen), hierna te noemen <em>“de Dappere”</em>, verklaart het volgende:</p>
+    <p class="small">Dossier nr. 🌶️-005 · Streng geheim · Getekend door wie durft</p>
+    <p class="article">Ondergetekende, hierna te noemen <em>“de Dappere”</em>, verklaart het volgende:</p>
     <p class="article"><b>Artikel 1 · Eigen keuze</b>Ik bepaal helemaal zelf óf ik meedoe. Toekijken en lachen mag ook.</p>
     <p class="article"><b>Artikel 2 · Eigen grens</b>Ik bepaal zelf tot hoever ik ga. Stoppen mag op elk moment, zonder uitleg. Allergie, gevoelige maag, hartklachten, astma of zwanger? Dat fluister ik vooraf bij de gastheer.</p>
     <p class="article"><b>Artikel 3 · Eigen risico</b>Meedoen is volledig op eigen risico. De gastheer is niet aansprakelijk voor zweetaanvallen, rode oren, tranen, hikken, grootspraak achteraf of spijt de volgende ochtend.</p>
@@ -197,7 +194,7 @@ input[type=range]{display:block;width:calc(100% - 32px);margin:18px auto 8px;tou
   </div>
 </section>
 
-<section>
+<section style="display:none">
   <h2>WAT WORDT HET?</h2>
   <div class="choices">
     <button class="btn" id="join">🔥 IK DURF!</button>
@@ -205,6 +202,339 @@ input[type=range]{display:block;width:calc(100% - 32px);margin:18px auto 8px;tou
   </div>
   <div class="reply" id="reply" aria-live="polite"></div>
 </section>
+
+<!-- TOM: start -->
+<style>
+.tom{padding-top:24px;padding-bottom:40px;z-index:6}
+.tom h2{margin-bottom:18px;font-size:clamp(2.1rem,9vw,3.4rem)}
+.tom .sub{text-align:center;font-size:1.15rem;margin:-6px 0 14px}
+.tom .sub b{color:var(--yellow)}
+.tom-stage{position:relative;height:230px;overflow:hidden;border:4px solid var(--yellow);background:linear-gradient(#1b0a2e 0%,#3a0a18 55%,#5a1608 100%);box-shadow:7px 7px 0 var(--red);--edge:300px;--heat:0}
+.tom-stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(ellipse at 50% 105%,rgba(255,110,0,calc(.25 + var(--heat)*.6)),transparent 70%),
+  radial-gradient(1.5px 1.5px at 12% 18%,#fff9 50%,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff9 50%,transparent),radial-gradient(1px 1px at 44% 30%,#fff9 50%,transparent),radial-gradient(1.5px 1.5px at 90% 40%,#fff9 50%,transparent),radial-gradient(1px 1px at 25% 48%,#fff9 50%,transparent),radial-gradient(1px 1px at 62% 22%,#fff9 50%,transparent)}
+.tom-stage.playing{touch-action:none;cursor:grab}
+.tom-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#4a1a0a 0 18px,#3a1307 18px 36px);border-top:3px solid #140404;z-index:0}
+.tom:not(.go) .tom-stage *{animation-play-state:paused!important}
+.tom-stage{height:340px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tom-fig{position:absolute;bottom:26px;left:0;width:110px;height:150px;z-index:2;}
+.tom-fig .jit{width:100%;height:100%;animation:tom-shake .09s linear infinite alternate}
+.tom-fig svg{width:100%;height:100%;overflow:visible;display:block}
+.tom-fig.hit .jit{animation:tom-hit .5s ease-out forwards}
+.tom-pepper{position:absolute;top:0;left:0;width:38px;height:38px;z-index:1;will-change:transform;pointer-events:none;filter:drop-shadow(0 0 7px #ff5a00)}
+.tom-pepper::before{content:"";position:absolute;left:12px;bottom:70%;width:14px;height:56px;background:linear-gradient(transparent,rgba(255,110,0,.55));border-radius:8px}
+.tom-pepper svg{position:relative;width:100%;height:100%;display:block;animation:pep-spin var(--sp,1.4s) linear infinite}
+@keyframes pep-spin{to{transform:rotate(360deg)}}
+.tom-shadow{position:absolute;left:14px;right:14px;bottom:-6px;height:12px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(2px)}
+.tom-fig svg{transition:transform .14s ease-out}
+.tom-fig.lean-l svg{transform:skewX(12deg) rotate(-5deg)}
+.tom-fig.lean-r svg{transform:skewX(-12deg) rotate(5deg)}
+.tom-fx{position:absolute;z-index:4;pointer-events:none;font-size:20px;animation:fx-fly .75s ease-out forwards}
+.tom-plus{position:absolute;z-index:4;pointer-events:none;font:400 1.4rem 'Bangers',Impact,sans-serif;color:var(--yellow);text-shadow:2px 2px 0 #140404;animation:fx-plus .7s ease-out forwards}
+.tom-flash{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle,#fff,#ff5a00 60%,transparent);animation:fx-flash .45s ease-out forwards}
+.tom-score.pop{animation:score-pop .25s ease-out}
+@keyframes fx-fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.3);opacity:0}}
+@keyframes fx-plus{to{transform:translateY(-34px);opacity:0}}
+@keyframes fx-flash{from{opacity:.85}to{opacity:0}}
+@keyframes score-pop{50%{transform:scale(1.35)}}
+.tom-says{position:absolute;top:10px;left:50%;margin-left:-60px;z-index:3;background:#fff;color:#140404;border:3px solid #140404;padding:4px 12px;font:400 1.6rem 'Bangers',Impact,sans-serif;opacity:0;transform:scale(.4);transition:opacity .15s,transform .15s;pointer-events:none}
+.tom-says.on{opacity:1;transform:scale(1) rotate(-4deg)}
+.tom-score{position:absolute;top:8px;left:10px;z-index:4;font:400 1.5rem 'Anton',sans-serif;transform-origin:left center;color:var(--yellow);text-shadow:2px 2px 0 #140404;pointer-events:none}
+.tom-over{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:rgba(20,4,4,.78);padding:12px}
+.tom-over[hidden]{display:none}
+.tom-over p{font-size:1.05rem}
+.tom-over .big{font:400 clamp(1.8rem,8vw,2.6rem)/1 'Bangers',Impact,sans-serif;color:var(--yellow);text-shadow:3px 3px 0 var(--red)}
+.tom-over .btn{font-size:1.5rem;padding:8px 22px}
+.tom-hint{text-align:center;font-size:.9rem;margin-top:8px;opacity:.8}
+.tom-warn{position:absolute;top:0;bottom:34px;z-index:0;background:linear-gradient(rgba(255,70,0,.38),rgba(255,70,0,0));text-align:center;pointer-events:none;animation:warn-blink .22s steps(2) infinite}
+.tom-warn b{font-weight:400;font-size:1.7rem;line-height:1}
+.tom-warn.calm{animation:none;opacity:.55}
+@keyframes warn-blink{50%{opacity:.25}}
+.tom-login{max-width:420px;margin:0 auto 14px;text-align:center;font-size:.95rem}
+.tom-login p{margin-bottom:6px}
+.tom-login .row{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.tom-login select,.tom-login input{font:1rem 'Special Elite',monospace;text-align:center;padding:8px;width:100%;border:3px solid var(--yellow);background:var(--black);color:var(--cream)}
+.tom-who{text-align:center;margin:0 0 12px;font-size:1rem}
+.tom-who[hidden],.tom-login[hidden]{display:none}
+.tom-who button{background:none;border:0;color:var(--yellow);text-decoration:underline;font:inherit;cursor:pointer;margin-left:6px}
+.tom-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:14px}
+.tom-bar .btn{font-size:1.15rem;padding:5px 16px}
+#tom-status{color:var(--yellow);font-size:.95rem}
+#tom-top{border:5px solid var(--yellow);background:var(--black);color:var(--cream);box-shadow:8px 8px 0 var(--red);padding:20px 16px 24px;width:min(92vw,460px);margin:auto}
+#tom-top::backdrop{background:rgba(8,2,16,.86)}
+#tom-top h3{font:400 2.4rem/1 'Bangers',Impact,sans-serif;text-align:center;color:var(--yellow);text-shadow:3px 3px 0 var(--red);margin-bottom:14px}
+#tom-top ol{list-style:none;counter-reset:r}
+#tom-top li{counter-increment:r;display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:2px dotted #5a2a18;font-size:1.1rem}
+#tom-top li::before{content:counter(r);flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:var(--yellow);font:400 1.4rem/30px 'Bangers',Impact,sans-serif;text-align:center;border:3px solid var(--black);outline:2px solid #5a2a18}
+#tom-top li:nth-child(1)::before{background:#ffd000;color:#140404}
+#tom-top li:nth-child(2)::before{background:#d6d6d6;color:#140404}
+#tom-top li:nth-child(3)::before{background:#d98b3a;color:#140404}
+#tom-top li b{flex:1;font-weight:400}
+#tom-top li span{font-family:'Anton',sans-serif;color:var(--yellow)}
+#tom-top .empty{text-align:center;padding:16px 0}
+#tom-top .btn{display:block;margin:16px auto 0}
+.tom-stage.shake{animation:stage-shake .35s}
+.tom-meter{margin:20px auto 0;max-width:420px;text-align:center}
+.tom-meter .bar{position:relative;height:26px;border:4px solid var(--black);background:#3a1307;outline:3px solid var(--yellow)}
+.tom-meter .bar i{position:absolute;left:0;top:-8px;width:8px;height:38px;background:var(--red);border:2px solid var(--yellow);transition:left .3s}
+.tom-meter span{display:block;margin-top:10px;font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--yellow)}
+.tom-stamp{display:block;width:max-content;margin:16px auto 0;font:400 clamp(2.2rem,11vw,3.6rem)/1 'Bangers',Impact,sans-serif;color:#e3170a;border:6px solid #e3170a;padding:2px 22px;transform:rotate(-7deg) scale(3);opacity:0;letter-spacing:.06em}
+.tom.go .tom-stamp{animation:tom-stamp .5s 1.2s cubic-bezier(.2,1.6,.4,1) forwards}
+.tom .fine{text-align:center;margin-top:18px}
+@keyframes tom-shake{from{transform:translate(-2px,0) rotate(-1.5deg)}to{transform:translate(2px,1px) rotate(1.5deg)}}
+@keyframes tom-needle{from{transform:translateX(0)}to{transform:translateX(6px)}}
+@keyframes tom-hit{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-50px) rotate(-18deg)}100%{transform:translateY(0) rotate(-90deg) translateX(-10px)}}
+@keyframes stage-shake{20%{transform:translate(-6px,2px)}40%{transform:translate(6px,-2px)}60%{transform:translate(-4px,1px)}80%{transform:translate(4px,-1px)}}
+@keyframes tom-stamp{to{opacity:1;transform:rotate(-7deg) scale(1)}}
+@keyframes leg-a{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes leg-b{from{transform:rotate(7deg)}to{transform:rotate(-7deg)}}
+@keyframes eye-dart{0%,100%{transform:translateX(-2.5px)}50%{transform:translateX(2.5px)}}
+@keyframes mouth-wobble{from{transform:scaleY(.7)}to{transform:scaleY(1.15)}}
+@keyframes drop-fall{0%{transform:translateY(0);opacity:1}100%{transform:translateY(34px);opacity:0}}
+.tom-fig .legL{transform-origin:46px 100px;animation:leg-a .12s linear infinite alternate}
+.tom-fig .legR{transform-origin:64px 100px;animation:leg-b .12s linear infinite alternate}
+.tom-fig .pupil{animation:eye-dart .5s ease-in-out infinite}
+.tom-fig .mouth{transform-origin:55px 68px;animation:mouth-wobble .15s ease-in-out infinite alternate}
+.tom-fig .drop{animation:drop-fall .9s ease-in infinite}
+.tom-fig .drop.b{animation-delay:.45s}
+@media (prefers-reduced-motion:reduce){.tom-stamp{opacity:1;transform:rotate(-7deg)}}
+</style>
+<section class="tom" id="tom">
+  <h2>WE HEBBEN EEN VERLIEZER 🐔</h2>
+  <p class="sub">Negen echte vechters. En… <b>Mr. Tom?</b></p>
+  <form id="tom-login" class="tom-login"><p>Wie speelt er? Je beste score wordt automatisch bewaard.</p><div class="row"><select id="tom-name" aria-label="Wie ben jij?"></select><input id="tom-pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Pincode" aria-label="Jouw pincode"></div></form>
+  <p class="tom-who" id="tom-who" hidden><span id="tom-who-text"></span> <button type="button" id="tom-switch">andere speler</button></p>
+  <div class="tom-stage" id="tom-stage" role="application" aria-label="Spelletje: ontwijk de pepers met Tom. Sleep of gebruik de pijltjestoetsen.">
+    <div class="tom-score" id="tom-score"></div>
+    <div class="tom-fig"><div class="tom-shadow"></div><div class="jit">
+      <svg viewBox="0 0 110 150">
+        <g class="legL"><rect x="40" y="96" width="12" height="46" rx="5" fill="#2b3a67" stroke="#140404" stroke-width="3"/><rect x="36" y="136" width="20" height="9" rx="4" fill="#140404"/></g>
+        <g class="legR"><rect x="58" y="96" width="12" height="46" rx="5" fill="#2b3a67" stroke="#140404" stroke-width="3"/><rect x="54" y="136" width="20" height="9" rx="4" fill="#140404"/></g>
+        <path d="M27 110 L27 80 Q27 72 40 72 L70 72 Q83 72 83 80 L83 110 Z" fill="#3b7dd8" stroke="#140404" stroke-width="3"/>
+        <text x="55" y="104" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="19" letter-spacing="1" fill="#fff" stroke="#140404" stroke-width="3" paint-order="stroke">TOM</text>
+        <path d="M32 78 Q14 60 22 36" stroke="#140404" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M32 78 Q14 60 22 36" stroke="#f2c9a0" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M78 78 Q96 60 88 36" stroke="#140404" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M78 78 Q96 60 88 36" stroke="#f2c9a0" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <circle cx="55" cy="44" r="29" fill="#f2c9a0" stroke="#140404" stroke-width="3"/>
+        <path d="M34 22 Q27 4 40 7 Q42 -6 54 3 Q64 -6 70 6 Q84 2 76 22 Q56 14 34 22Z" fill="#e3170a" stroke="#140404" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="44" cy="44" r="9" fill="#fff" stroke="#140404" stroke-width="2.5"/><circle cx="66" cy="44" r="9" fill="#fff" stroke="#140404" stroke-width="2.5"/>
+        <circle class="pupil" cx="44" cy="44" r="3.2" fill="#140404"/><circle class="pupil" cx="66" cy="44" r="3.2" fill="#140404"/>
+        <path d="M34 30 L50 34 M76 30 L60 34" stroke="#140404" stroke-width="3" stroke-linecap="round"/>
+        <path d="M48 51 L62 51 L55 62 Z" fill="#ffa21a" stroke="#140404" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M50 70 Q47 86 55 86 Q63 86 60 70Z" fill="#e3170a" stroke="#140404" stroke-width="2.5"/>
+        <ellipse class="mouth" cx="55" cy="68" rx="6" ry="5" fill="#7a0d0d" stroke="#140404" stroke-width="2.5"/>
+        <path class="drop" d="M85 26 q-5 8 0 11 q5 -3 0 -11z" fill="#6fd0ff" stroke="#140404" stroke-width="1.5"/>
+        <path class="drop b" d="M24 30 q-5 8 0 11 q5 -3 0 -11z" fill="#6fd0ff" stroke="#140404" stroke-width="1.5"/>
+      </svg></div></div>
+    <div class="tom-says" id="tom-says">AAAAH!</div>
+    <div class="tom-over" id="tom-over"><div class="big">RED TOM!</div><p>Ontwijk de pepers. Sleep of beweeg<br>om Tom heen en weer te laten rennen.</p><button class="btn" id="tom-start" type="button">▶ START</button></div>
+  </div>
+  <div class="tom-meter"><div class="bar"><i id="tom-needle"></i></div><span id="tom-meter-text">Durf-meter: 0%</span></div>
+  <div class="tom-bar"><button class="btn secondary" id="tom-top-btn" type="button">🏆 TOPSCORES</button><span id="tom-status" aria-live="polite"></span></div>
+  <p class="tom-hint">👆 Sleep met je vinger of beweeg je muis om Tom te laten rennen (of gebruik de pijltjestoetsen).</p>
+  <span class="tom-stamp">KIP</span>
+  <p class="fine">Wat er precies op hem afkwam? Dat blijft geheim.<br>Tom, je mag altijd nog terug. De melk staat klaar. 🥛</p>
+  <dialog id="tom-top"><h3>🏆 TOP 10</h3><div id="tom-top-list"></div><button class="btn" type="button" id="tom-top-close">SLUITEN</button></dialog>
+</section>
+<script>
+(()=>{
+  const sec=document.getElementById('tom'),stage=document.getElementById('tom-stage');
+  if(!sec)return;
+  const fig=stage.querySelector('.tom-fig'),says=document.getElementById('tom-says'),over=document.getElementById('tom-over'),
+    scoreEl=document.getElementById('tom-score'),needle=document.getElementById('tom-needle'),meter=document.getElementById('tom-meter-text'),
+    startBtn=document.getElementById('tom-start'),big=over.querySelector('.big'),text=over.querySelector('p');
+  const TOM_W=110,PEPPER=38,TOM_SPEED=1500,KEY_SPEED=520;
+  const API='https://script.google.com/macros/s/AKfycbzf4xeKRbrvzJhJTNFQfovGG77lmbzHHQz9iyvnLd4jeaIMsBU6urc1UngdUVHqYcvOJA/exec';
+  const $=id=>document.getElementById(id);
+  const show=name=>name==='Tom'?'Mr. Tom 🐔':name;
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  async function post(body){
+    const stop=new AbortController();setTimeout(()=>stop.abort(),15000);
+    const r=await fetch(API,{method:'POST',body:JSON.stringify(body),signal:stop.signal}); // text/plain: no preflight
+    return r.json();
+  }
+  const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}}};
+  let session=null,lastScore=0,myBest=0; // session = who is logged in (kept until the page is reloaded)
+  const status=t=>{$('tom-status').textContent=t};
+  const errorText=d=>d.reason=='pin'?'Verkeerde pincode. Dat is niet jouw score! 🚨':d.reason=='wait'?'Te vaak geraden. Probeer het over 10 minuten.':d.reason=='nofighter'?'Je moet je eerst hebben aangemeld.':'Dat is niet gelukt.';
+  function fillNames(){
+    const sel=$('tom-name'),keep=sel.value;
+    const names=(window.crewList&&window.crewList.length?window.crewList.map(f=>f.player):(typeof PLAYERS!=='undefined'?PLAYERS.slice():[])).filter(n=>n!=='Tom').concat(['Tom']);
+    sel.innerHTML='<option value="">Wie ben jij?</option>'+names.map(n=>`<option value="${esc(n)}">${esc(show(n))}</option>`).join('');
+    const me=keep||store.get('crew-player');
+    if(me&&names.includes(me)){sel.value=me;if(!$('tom-pin').value)$('tom-pin').value=store.get('crew-player')==me?store.get('crew-pin')||'':''}
+  }
+  fillNames();addEventListener('crew-update',fillNames);
+  function showWho(){
+    $('tom-login').hidden=!!session;$('tom-who').hidden=!session;
+    if(session)$('tom-who-text').textContent='👤 '+show(session.player)+' · record '+myBest;
+  }
+  async function login(){
+    const player=$('tom-name').value,pin=$('tom-pin').value.trim();
+    if(!player){status('Kies eerst je naam.');return false}
+    if(!/^\d{4}$/.test(pin)){status(player==='Tom'?'Tom, kies een pincode van 4 cijfers. Die onthouden we voor je.':'Je pincode bestaat uit 4 cijfers.');return false}
+    status('Controleren…');
+    let d;try{d=await post({action:'score',player,pin,score:0})}catch{d=null}
+    if(!d){status('Geen verbinding. Probeer het nog eens.');return false}
+    if(!d.ok){status(errorText(d));return false}
+    session={player,pin};myBest=d.best||0;showWho();
+    status(d.claimed?'Pincode vastgelegd, Tom! Onthoud hem goed.':'');
+    return true;
+  }
+  async function saveScore(score){
+    let d;try{d=await post({action:'score',player:session.player,pin:session.pin,score})}catch{d=null}
+    if(!d||!d.ok)return status(d?errorText(d):'Geen verbinding. Je score is niet opgeslagen.');
+    myBest=d.best;showWho();
+    status(d.record?'🏆 Nieuw record: '+d.best+'!':'Opgeslagen. Je record blijft '+d.best+'.');
+  }
+  const afterGame=()=>{if(session&&lastScore>0)saveScore(lastScore)};
+  async function begin(){if(session||await login())start()}
+  $('tom-login').addEventListener('submit',e=>{e.preventDefault();begin()});
+  $('tom-switch').onclick=()=>{session=null;myBest=0;showWho();$('tom-pin').value='';status('')};
+  async function openTop(){
+    const box=$('tom-top-list'),dlg=$('tom-top');box.innerHTML='<p class="empty">Laden…</p>';
+    if(dlg.showModal){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','');
+    try{
+      const d=await post({action:'scores'}),list=d.scores||[];
+      box.innerHTML=list.length?'<ol>'+list.map(r=>`<li><b>${esc(show(r.player))}</b><span>${r.best}</span></li>`).join('')+'</ol>':'<p class="empty">Nog geen scores.<br>Durf jij de eerste te zijn?</p>';
+    }catch{box.innerHTML='<p class="empty">De lijst is even niet te laden.</p>'}
+  }
+  $('tom-top-btn').onclick=openTop;
+  $('tom-top-close').onclick=()=>$('tom-top').close?$('tom-top').close():$('tom-top').removeAttribute('open');
+  $('tom-top').addEventListener('click',e=>{if(e.target===$('tom-top'))$('tom-top').close()});
+  // chicken sounds, synthesized with the page audio (silent when the sound is off or not started yet)
+  const audio=()=>{try{return (typeof ac!=='undefined'&&ac&&typeof soundOn!=='undefined'&&soundOn&&typeof master!=='undefined')?ac:null}catch{return null}};
+  // one chicken syllable: a rough (pulsing) voice through two throat resonances, pitch rises and falls like "bok"
+  function syllable(c,t,hz,len,vol){
+    const o=c.createOscillator(),g=c.createGain(),f1=c.createBiquadFilter(),f2=c.createBiquadFilter(),rough=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();
+    o.type='sawtooth';o.frequency.setValueAtTime(hz*.8,t);o.frequency.exponentialRampToValueAtTime(hz*1.15,t+len*.3);o.frequency.exponentialRampToValueAtTime(hz*.7,t+len);
+    f1.type='bandpass';f1.frequency.setValueAtTime(650,t);f1.frequency.linearRampToValueAtTime(950,t+len*.4);f1.Q.value=4;
+    f2.type='bandpass';f2.frequency.value=2300;f2.Q.value=5;
+    lfo.frequency.value=70;lg.gain.value=.5;rough.gain.value=.5;lfo.connect(lg).connect(rough.gain); // amplitude pulses at 70 Hz: the croaky chicken voice
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.setValueAtTime(vol,t+len*.6);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+    o.connect(f1).connect(rough);o.connect(f2).connect(rough);rough.connect(g).connect(master);
+    o.start(t);lfo.start(t);o.stop(t+len+.02);lfo.stop(t+len+.02);
+  }
+  let clucks=0;
+  function cluck(){
+    const c=audio();if(!c)return;const t=c.currentTime;clucks++;
+    const hz=380+Math.random()*80;
+    if(clucks%4==0){syllable(c,t,hz,.09,1.6);syllable(c,t+.13,hz*1.05,.09,1.6);syllable(c,t+.27,hz*1.25,.34,1.8)} // bok bok boKAAAK
+    else{syllable(c,t,hz,.1,1.6);if(Math.random()<.7)syllable(c,t+.14,hz*.95,.1,1.5)}
+  }
+  function squawk(){
+    const c=audio();if(!c)return;const t=c.currentTime;
+    // a panicked squawk, then a sad trombone
+    const o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
+    o.type='sawtooth';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(380,t+.45);
+    for(let k=0;k<6;k++)o.frequency.setValueAtTime(900-k*40,t+k*.07);
+    f.type='bandpass';f.frequency.value=1400;f.Q.value=2.5;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);
+    o.connect(f).connect(g).connect(master);o.start(t);o.stop(t+.55);
+    [[294,.6],[277,.95],[262,1.3]].forEach(([hz,d],i)=>{
+      const b=c.createOscillator(),lp=c.createBiquadFilter(),h=c.createGain();
+      b.type='sawtooth';b.frequency.setValueAtTime(hz,t+d);b.frequency.linearRampToValueAtTime(hz*(i==2?.8:.98),t+d+(i==2?.7:.3));
+      lp.type='lowpass';lp.frequency.value=900;
+      h.gain.setValueAtTime(.0001,t+d);h.gain.exponentialRampToValueAtTime(.3,t+d+.04);h.gain.exponentialRampToValueAtTime(.0001,t+d+(i==2?.8:.34));
+      b.connect(lp).connect(h).connect(master);b.start(t+d);b.stop(t+d+.9);
+    });
+  }
+  let state='idle',tomX=0,targetX=0,keyDir=0,walked=0,score=0,peppers=[],last=0,spawnIn=0,raf=0,elapsed=0,best=0;
+  try{best=+localStorage.getItem('tom-best')||0}catch{}
+  const W=()=>stage.clientWidth,H=()=>stage.clientHeight,clampX=x=>Math.max(34,Math.min(W()-34,x));
+  const place=()=>{fig.style.transform=`translateX(${tomX-TOM_W/2}px)`};
+  const say=(t,ms)=>{says.textContent=t;says.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>says.classList.remove('on'),ms||900)};
+  const setMeter=()=>{const pct=Math.min(100,Math.round(score*100/50));needle.style.left=`calc(${pct}% - ${pct*.08}px)`;meter.textContent='Durf-meter: '+pct+'%';stage.style.setProperty('--heat',(pct/100).toFixed(2))};
+
+  function start(){
+    peppers.forEach(kill);peppers=[];score=0;status('');tomX=targetX=W()/2;keyDir=0;elapsed=0;spawnIn=1;stage.classList.add('playing');
+    fig.classList.remove('hit');place();setMeter();scoreEl.textContent='Ontweken: 0';
+    over.hidden=true;state='play';last=performance.now();say('Oh nee…',800);
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  }
+  function stop(reason){
+    state='over';stage.classList.remove('playing');fig.classList.add('hit');burst(tomX,H()-90,['🔥','💥','🌶️','✨'],16);stage.insertAdjacentHTML('beforeend','<div class="tom-flash"></div>');setTimeout(()=>stage.querySelector('.tom-flash')&&stage.querySelector('.tom-flash').remove(),500);say('AAAAH!',1200);squawk();
+    stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake');
+    if(navigator.vibrate)try{navigator.vibrate(150)}catch{}
+    lastScore=score;afterGame();
+    if(score>best){best=score;try{localStorage.setItem('tom-best',best)}catch{}}
+    setTimeout(()=>{
+      big.textContent=score>=50?'TOM DURFT?!':score>=20?'NIET SLECHT, TOM':'KIP.';
+      text.innerHTML='Ontweken: <b>'+score+'</b> · Beste: <b>'+best+'</b><br>'+(score>=50?'Oké, een beetje durf. Maar ronde 1 is nog steeds warm.':'Dit was nog maar een pepertje.');
+      startBtn.textContent='↻ OPNIEUW';over.hidden=false;
+    },900);
+  }
+  function spawn(){
+    // one pepper, and later sometimes two. Two are always far enough apart for Tom to squeeze between or beside them.
+    const n=score>14&&Math.random()<Math.min(.7,.2+score*.01)?2:1,wait=Math.max(.28,1-elapsed*.014),xs=[];
+    for(let k=0;k<n;k++){
+      let x,tries=0;do{x=30+Math.random()*(W()-60);tries++}while(tries<12&&xs.some(o=>Math.abs(o-x)<150));
+      if(!xs.some(o=>Math.abs(o-x)<150))xs.push(x);
+    }
+    xs.forEach(x=>{
+      const el=document.createElement('div');el.className='tom-pepper';el.innerHTML=pepperSvg(Math.random()<.2);el.style.setProperty('--sp',(.9+Math.random()*1.2)+'s');el.style.visibility='hidden';
+      const warn=document.createElement('div');warn.className='tom-warn';warn.style.cssText=`left:${x-28}px;width:56px`;warn.innerHTML='<b>❗</b>';
+      stage.append(warn,el);peppers.push({el,warn,x,y:-PEPPER,wait});
+    });
+  }
+  // drawn peppers instead of emoji: one red, and sometimes a fireball
+  const pepperSvg=fire=>fire
+    ?'<svg viewBox="0 0 40 40"><path d="M20 3C27 11 33 16 31 26c-1 8-8 12-12 10C12 34 8 28 12 19c2 4 4 4 5 2-1-8 1-12 3-18Z" fill="#ff7a00" stroke="#140404" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 17c4 5 7 8 5 13-1 3-5 4-7 2-3-2-3-6-1-9 1 2 2 2 3 1Z" fill="#ffd000"/></svg>'
+    :'<svg viewBox="0 0 40 40"><path d="M23 9c11 2 14 17 1 27-4 3-9 1-7-3 4-6-3-14 3-20 1-2 2-3 3-4Z" fill="#e3170a" stroke="#140404" stroke-width="2.5" stroke-linejoin="round"/><path d="M21 12c-2 4 0 8 1 11" stroke="#ff8a7a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M22 9c1-4 4-6 9-5" stroke="#2f8f2f" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M22 9c1-4 4-6 9-5" stroke="#140404" stroke-width="1" fill="none" stroke-linecap="round" opacity=".4"/></svg>';
+  function burst(x,y,items,n){
+    for(let i=0;i<n;i++){
+      const el=document.createElement('span');el.className='tom-fx';el.textContent=items[i%items.length];
+      const a=Math.random()*Math.PI*2,d=40+Math.random()*70;
+      el.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-20}px;--r:${(Math.random()-.5)*360}deg`;
+      stage.append(el);setTimeout(()=>el.remove(),800);
+    }
+  }
+  function plus(x){
+    const el=document.createElement('span');el.className='tom-plus';el.textContent='+1';
+    el.style.cssText=`left:${x-12}px;top:${H()-70}px`;stage.append(el);setTimeout(()=>el.remove(),750);
+  }
+  const kill=p=>{p.el.remove();p.warn&&p.warn.remove()};
+  function loop(now){
+    if(state!=='play')return;
+    const dt=Math.min(.05,(now-last)/1000);last=now;elapsed+=dt;
+    const speed=130+Math.min(900,elapsed*3+elapsed*elapsed*.11),gap=Math.max(.42,1.9-elapsed*.016-elapsed*elapsed*.0003); // starts gently, then gets impossible after about a minute
+    // Tom runs towards the finger / mouse (or along with the arrow keys)
+    if(keyDir)targetX=clampX(targetX+keyDir*KEY_SPEED*dt);
+    const dx=Math.max(-TOM_SPEED*dt,Math.min(TOM_SPEED*dt,targetX-tomX));
+    tomX+=dx;place();
+    walked+=Math.abs(dx);if(walked>110){walked=0;cluck()}
+    fig.classList.toggle('lean-l',dx<-2);fig.classList.toggle('lean-r',dx>2);
+    spawnIn-=dt;if(spawnIn<=0){spawn();spawnIn=gap}
+    const floor=H()-34,tomTop=H()-26-105,tomBottom=H()-34;
+    for(const p of peppers){
+      if(p.wait>0){p.wait-=dt;if(p.wait>0)continue;p.warn.classList.add('calm');p.el.style.visibility='visible'}
+      p.y+=speed*dt;p.rot+=p.spin*dt;
+      p.el.style.transform=`translate(${p.x-PEPPER/2}px,${p.y}px)`;
+      if(Math.abs(p.x-tomX)<36&&p.y+PEPPER-12>tomTop&&p.y<tomBottom&&!p.done){p.done=1;return stop()}
+      if(p.y>floor&&!p.done){p.done=1;score++;scoreEl.textContent='Ontweken: '+score;scoreEl.classList.remove('pop');void scoreEl.offsetWidth;scoreEl.classList.add('pop');plus(p.x);setMeter()}
+    }
+    peppers=peppers.filter(p=>{if(p.y>H()){kill(p);return false}return true});
+    raf=requestAnimationFrame(loop);
+  }
+  // Tom follows the finger or the mouse; a tap sends him there too
+  const aim=e=>{if(state!=='play')return;targetX=clampX(e.clientX-stage.getBoundingClientRect().left)};
+  stage.addEventListener('pointerdown',e=>{if(e.target.closest('#tom-over'))return;aim(e)});
+  stage.addEventListener('pointermove',aim);
+  startBtn.addEventListener('click',e=>{e.stopPropagation();begin()});
+  addEventListener('keydown',e=>{
+    if(state!=='play')return;
+    if(e.key==='ArrowLeft'||e.key==='a'){keyDir=-1;e.preventDefault()}
+    if(e.key==='ArrowRight'||e.key==='d'){keyDir=1;e.preventDefault()}
+  });
+  addEventListener('keyup',e=>{if(['ArrowLeft','a','ArrowRight','d'].includes(e.key))keyDir=0});
+  // pause when the game scrolls out of view
+  new IntersectionObserver(([e])=>{
+    sec.classList.toggle('go',e.isIntersecting);
+    if(!e.isIntersecting&&state==='play'){state='idle';stage.classList.remove('playing');cancelAnimationFrame(raf);peppers.forEach(kill);peppers=[];over.hidden=false;big.textContent='PAUZE';text.textContent='Tom wacht even.';startBtn.textContent='▶ START'}
+  },{threshold:.2}).observe(sec);
+  addEventListener('resize',()=>{tomX=Math.min(tomX,W()-34);targetX=tomX;place()});tomX=targetX=W()/2;place();
+})();
+</script>
+<!-- TOM: end -->
 
 <section>
   <h2>TOP SECRET</h2>
@@ -224,8 +554,8 @@ input[type=range]{display:block;width:calc(100% - 32px);margin:18px auto 8px;tou
 
 <script>
 const $=id=>document.getElementById(id);
-const MAIL=''; // old
-const ACCESS_KEY=''; // old
+const MAIL='kasperzegel@hotmail.com';
+const ACCESS_KEY='8603b5dd-70b8-4283-b648-9e2777707373'; // Web3Forms access key
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 document.querySelectorAll('.tape div').forEach(d=>d.textContent='⚠ GEVAAR: HEET 🌶️ NIET VOOR WATJES 🔥 ZWEET GEGARANDEERD 💦 '.repeat(8));
@@ -282,21 +612,8 @@ $('join').onclick=()=>{$('reply').innerHTML=`<form class="name-form" id="signup"
 };
 $('watch').onclick=()=>stamp('Toeschouwer','Heel verstandig. Jij krijgt de beste plek: vooraan bij de zwetende gezichten.<br>Van gedachten veranderen mag altijd.');
 
-// JAMMER JOH JESSE MOEHAHAHAA KARMAAAAAAAA
-const SECRET='GwQ1CCB0IiYjKmUmOyEtKTYoAiYjKmUHIyooODx0Fi4lIDZ4dDkoImVldGc+LTc5PSEuYTAkfW89IzF0YW9hLiA6dCUsbDIxOG8uIyAwdDggJjZrfWFpBiB0MSo9bD8xdCA5bDM7OCgmPiExeG8gKSExJiosImUgMSgsICw+P2FDBiohI28uICQndCIsIC4oHippJzc9Pig9bDUmMSwgKTZ0l+aK5St0MyMoP2U5MSMiYmUCMT0tKSA4dCcsOGUnOCYkYk8ZMSMibCc9Pjk8ICkxOm90bAQSKBggIGU+MW8nIyJ0OSolJ3p0EC49bCg1M28oIDE9PitlbCg1NT1pNiowJi5pJiB0PippKyk1J28kKSk/dC0gJjMhODtpICwzdCUsbDA9IG8tKWUnID0gJiF6Xhw9IzUkMSFpISQzKAEobCA4PyppPio6MCppZCoydCcoIDMxJjgsKyB0MSonbCc1OGZpISQzdCUsbCQyPC4iKSt6dAgsKSt0ISY9ICAzdCEmKCwzem8cJTEzMSUmKSkwdDgmPiExOm8hIyomIG8sPmU8MSMoLTZ0NiYjYk8QMW8GIic4ITwrLTcxKAQ7JS8zdCUsbCshOSIsPmVhdCA5bD87OissPmU5MSMibCc9Pm89KWUiISMlKStrdAsoImU2MSFpJiB0OykvJSY9MSolbAERdAAHDgkBBw0IHgB0pNDd6WteECppPDc9Pjw1CSAhIyYuKWUmOyokbCA6dCosImUxNyc9KWUzMSs7IyozMCppPCAkMT1nbAgxMT0tKTcxdCA/KTc4MTksIiExOnBpCCQ6dCIsKTcwMT0sbAo6NiM8Pyc1JionYg==';
-$('form').onsubmit=e=>{
-  e.preventDefault();
-  const k=new TextEncoder().encode($('code').value.replace(/\s/g,'').toUpperCase());
-  let t='';
-  if(k.length){const b=Uint8Array.from(atob(SECRET),(ch,i)=>ch.charCodeAt(0)^k[i%k.length]);t=new TextDecoder().decode(b)}
-  if(!t.startsWith('OK|')){
-    $('feedback').textContent='FOUT! Nieuwsgierig aagje. 🌶️';
-    $('vault').classList.remove('wrong');void $('vault').offsetWidth;$('vault').classList.add('wrong');return;
-  }
-  const r=$('rules');
-  r.innerHTML=t.slice(3).split('\n').map((l,i)=>{const[a,b]=l.split('|');return `<div class="rule" style="animation-delay:${i*.35}s"><b>${a}</b>${b}</div>`}).join('');
-  $('vault').style.display='none';r.style.display='block';explode();quake();
-};
+// rules are obfuscated so they can't simply be read in the source
+
 
 // one sound effect per slider level
 function sliderSound(n){
@@ -354,7 +671,8 @@ $('enter').onclick=()=>{$('gate').remove();$('sound').hidden=false;startSound();
 $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊':'🔇';if(ac)soundOn?ac.resume():ac.suspend()};
 document.addEventListener('visibilitychange',()=>{if(ac&&soundOn)document.hidden?ac.suspend():ac.resume()});
 </script>
-  <style>
+<!-- PEPPER SLIDER: start -->
+<style>
 #courage{-webkit-appearance:none;appearance:none;background:transparent;display:block;width:calc(100% - 16px);height:76px;margin:14px auto 0;cursor:pointer;touch-action:none}
 #courage::-webkit-slider-runnable-track{height:24px;border-radius:20px;border:3px solid #fff1d0;background:linear-gradient(90deg,#4caf1f,#ffd000,#ff7a00,#e3170a,#7a0500)}
 #courage::-webkit-slider-thumb{-webkit-appearance:none;width:72px;height:72px;margin-top:-27px;border:0;background:var(--pepper) center/contain no-repeat;filter:drop-shadow(0 4px 4px #000)}
@@ -375,11 +693,312 @@ document.addEventListener('visibilitychange',()=>{if(ac&&soundOn)document.hidden
     const flames=level>2?'<path d="M14 62C2 50 8 40 14 32C14 42 20 44 22 40C28 50 26 60 14 62Z" fill="#ff7a00" stroke="#ffd000" stroke-width="2"/>':'';
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${flames}<path d="M40 16C56 18 56 34 46 46C36 58 20 62 8 56C24 52 30 42 30 30C30 20 34 16 40 16Z" fill="${colors[level]}" stroke="#2a0d08" stroke-width="4" stroke-linejoin="round"/><path d="M38 17C38 9 42 5 50 4" fill="none" stroke="#2b8a3e" stroke-width="6" stroke-linecap="round"/><path d="M47 26Q49 34 43 41" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/></svg>`;
     slider.style.setProperty('--pepper',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+    row.textContent='🌶️'.repeat(level+1);
   }
   slider.addEventListener('input',update);
   update();
 })();
 </script>
+<!-- PEPPER SLIDER: end -->
+<!-- SIGNATURES: start -->
+<style>
+.signatures{margin-top:24px;padding-top:12px;border-top:3px double #7a1d08}
+.signatures h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.08em;text-align:center;color:#a80d03;font-size:1rem}
+.signatures .count{text-align:center;font-size:.78rem;margin:0 0 8px;opacity:.8}
+.sig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 16px}
+@media (min-width:460px){.sig-grid{grid-template-columns:repeat(3,1fr)}}
+.sig{position:relative;padding-top:14px}
+.sig .ink{display:block;min-height:1.5em;line-height:1.05;color:var(--ink,#14338f);white-space:nowrap;transform:rotate(var(--tilt,-2deg));transform-origin:left bottom}
+.sig .line{display:block;border-bottom:1.5px solid #2a0d05;position:relative;margin-top:1px}
+.sig .line::before{content:"✕";position:absolute;left:0;bottom:1px;font-size:.65rem;color:#a80d03}
+.sig .print{display:block;margin-top:2px;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:#5a2a18}
+.sig.f1 .ink{font-family:'Caveat','Segoe Script',cursive;font-weight:600;font-size:1.65rem}
+.sig.f2 .ink{font-family:'Reenie Beanie','Segoe Script',cursive;font-size:2.1rem}
+.sig.f3 .ink{font-family:'Homemade Apple','Segoe Script',cursive;font-size:1rem}
+.sig.f4 .ink{font-family:'Dancing Script','Segoe Script',cursive;font-weight:600;font-size:1.55rem}
+.sig.f5 .ink{font-family:'Nothing You Could Do','Segoe Script',cursive;font-size:1.2rem}
+.sig.f6 .ink{font-family:'Sacramento','Segoe Script',cursive;font-size:2rem}
+.sig.f7 .ink{font-family:'Mansalva','Segoe Script',cursive;font-size:1.3rem}
+.sig .ink span{display:inline-block;clip-path:inset(-20% 100% -20% 0)}
+.signatures.in .sig .ink span{animation:sig-write .8s steps(16) forwards;animation-delay:calc(var(--i)*.2s)}
+.sig.flourish .line::after{content:"";position:absolute;left:20%;right:0;bottom:-5px;height:7px;border-bottom:2px solid var(--ink,#14338f);border-radius:0 0 60% 40%/0 0 100% 100%;transform:rotate(-1.5deg)}
+.sig.chicken .ink{font-family:'Special Elite',monospace;font-size:1.15rem;color:#a80d03;transform:rotate(-6deg)}
+.sig.chicken .line{border-bottom-style:dashed}
+.sig.chicken .print{text-decoration:line-through}
+@keyframes sig-write{to{clip-path:inset(-20% 0 -20% 0)}}
+@media (prefers-reduced-motion:reduce){.sig .ink span{clip-path:none;animation:none!important}}
+</style>
+<script>
+(()=>{
+  const FONTS=['f1','f2','f3','f4','f5','f6','f7'],INKS=['#14338f','#1b1b1b','#4a1d96','#0d5a7a'];
+  const hash=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+  const safe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let shown='';
+  function render(list){
+    const contract=document.querySelector('.contract');
+    if(!contract||!Array.isArray(list))return;
+    const key=list.map(f=>f.player).join(',');if(key===shown)return;shown=key;
+    contract.querySelector('.signatures')?.remove();
+    const cells=list.map((f,i)=>{
+      const h=hash(f.player),tilt=((h%7)-3)*.9,look=FONTS[h%FONTS.length],ink=INKS[(h>>3)%INKS.length],flourish=(h>>5)%3==0?' flourish':''; // each signature gets its own handwriting, ink and tilt
+      return `<div class="sig ${look}${flourish}" style="--tilt:${tilt}deg;--i:${i};--ink:${ink}"><span class="ink"><span>${safe(f.player)}</span></span><span class="line"></span><span class="print">${safe(f.player)}</span></div>`;
+    });
+    cells.push('<div class="sig chicken" style="--i:'+list.length+'"><span class="ink"><span>🐔 bok.</span></span><span class="line"></span><span class="print">Tom? niet getekend</span></div>');
+    const box=document.createElement('div');box.className='signatures';
+    box.innerHTML=`<h4>Voor akkoord getekend door de Dappere</h4><p class="count">${list.length} handtekening${list.length==1?'':'en'} en tellend</p><div class="sig-grid">${cells.join('')}</div>`;
+    contract.append(box);
+    new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){box.classList.add('in');o.disconnect()}},{threshold:.25}).observe(box);
+  }
+  addEventListener('crew-update',e=>render(e.detail));
+  if(window.crewList)render(window.crewList);
+})();
+</script>
+<!-- SIGNATURES: end -->
+<script>
+function unlockMusic(){
+  // Fairy-tale fanfare, about 8 seconds: music box, harp, glittering bells and a soft string pad.
+  // It is timed to the countdown (3, 2, 1) and the rules appearing.
+  if(!ac||!soundOn)return;
+  const t0=ac.currentTime+.05;
+  const out=ac.createGain();out.gain.value=.5;
+  const squash=ac.createDynamicsCompressor();squash.threshold.value=-22;squash.ratio.value=10;squash.attack.value=.005;squash.release.value=.3;
+  out.connect(squash).connect(master);
+  // a big, bright hall
+  const hall=ac.createConvolver(),length=ac.sampleRate*3.2,ir=ac.createBuffer(2,length,ac.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/length,2.2)}
+  hall.buffer=ir;const wet=ac.createGain();wet.gain.value=.75;hall.connect(wet).connect(out);
+  const room=ac.createGain();room.connect(out);room.connect(hall);
+
+  const N={D3:146.83,A3:220,D4:293.66,F4s:369.99,A4:440,B4:493.88,C5s:554.37,D5:587.33,E5:659.25,F5s:739.99,G5:783.99,A5:880,B5:987.77,C6s:1108.73,D6:1174.66,E6:1318.51,F6s:1479.98,A6:1760,D7:2349.32};
+  // bell: sine plus two inharmonic overtones that die away quickly
+  const bell=(f,start,len,vol)=>{
+    [[1,1,len],[2.76,.28,len*.4],[5.4,.1,len*.2]].forEach(([m,v,l])=>{
+      const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
+      g.gain.setValueAtTime(0,t0+start);g.gain.linearRampToValueAtTime(vol*v,t0+start+.006);g.gain.exponentialRampToValueAtTime(.0005,t0+start+l);
+      o.connect(g).connect(room);o.start(t0+start);o.stop(t0+start+l+.05);
+    });
+  };
+  // harp: a quick plucked triangle wave
+  const harp=(f,start,vol)=>{
+    const o=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter();
+    o.type='triangle';o.frequency.value=f;lp.type='lowpass';lp.frequency.setValueAtTime(5000,t0+start);lp.frequency.exponentialRampToValueAtTime(900,t0+start+.9);
+    g.gain.setValueAtTime(0,t0+start);g.gain.linearRampToValueAtTime(vol,t0+start+.004);g.gain.exponentialRampToValueAtTime(.0005,t0+start+1.1);
+    o.connect(lp).connect(g);g.connect(out);g.connect(hall);o.start(t0+start);o.stop(t0+start+1.2);
+  };
+  // soft strings: detuned saws through a low filter, slow swell
+  const pad=(f,start,len,vol)=>{
+    const g=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1100;
+    g.gain.setValueAtTime(0,t0+start);g.gain.linearRampToValueAtTime(vol,t0+start+len*.35);g.gain.setValueAtTime(vol,t0+start+len*.6);g.gain.linearRampToValueAtTime(0,t0+start+len);
+    [-7,0,7].forEach(c=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=c;o.connect(lp);o.start(t0+start);o.stop(t0+start+len+.05)});
+    lp.connect(g);g.connect(out);g.connect(hall);
+  };
+
+  // countdown 3, 2, 1: three rising music-box notes
+  bell(N.A4,0,1.4,.34);bell(N.D5,.75,1.4,.36);bell(N.F5s,1.5,1.6,.38);
+  pad(N.D3,0,8,.05);pad(N.A3,.2,8,.04);
+  // the big moment at 2.25 s: a harp glissando and a shimmering chord
+  const gliss=[N.D4,N.F4s,N.A4,N.B4,N.D5,N.F5s,N.A5,N.B5,N.D6,N.F6s,N.A6,N.D7];
+  gliss.forEach((f,i)=>harp(f,2.2+i*.045,.34));
+  [N.D5,N.F5s,N.A5,N.D6].forEach(f=>bell(f,2.25,3,.3));
+  pad(N.D4,2.1,6,.07);pad(N.F4s,2.1,6,.05);pad(N.A4,2.1,6,.05);
+  // a gentle lullaby tune while the rules appear
+  [[N.A5,3.0],[N.F5s,3.25],[N.D5,3.5],[N.E5,3.75],[N.F5s,4.0],[N.A5,4.25],[N.B5,4.5]].forEach(([f,s])=>{bell(f,s,1.4,.3);harp(f/2,s,.18)});
+  // final chord on the last rule, then glitter that fades away
+  [N.D5,N.F5s,N.A5,N.B5,N.D6,N.E6].forEach((f,i)=>bell(f,4.95+i*.03,3.2,.3));
+  [N.D4,N.A4,N.D5,N.F5s,N.A5,N.D6,N.F6s,N.A6].forEach((f,i)=>harp(f,4.95+i*.06,.3));
+  for(let i=0;i<14;i++){const f=[N.D6,N.E6,N.F6s,N.A6,N.D7][i%5];bell(f,5.4+i*.17+Math.random()*.08,.9,.11)}
+}
+</script>
+<!-- FINALE: start (code entry, countdown and the rules pop-up) -->
+<style>
+#vault select{font:1.2rem 'Special Elite',monospace;text-align:center;padding:12px;width:100%;max-width:300px;margin:6px 0;border:3px solid var(--yellow);background:var(--black);color:var(--cream)}
+#vault input{margin:6px 0}
+#vault.open{border-style:solid;border-color:var(--orange)}
+#vault.open .btn{display:block;margin:12px auto 0}
+
+/* countdown: a starry fairy-tale night with golden numbers */
+#countdown{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 55%,#2a1250f5,#07030f 85%);overflow:hidden}
+#countdown.on{display:flex;animation:cd-in .3s}
+#countdown .star{position:absolute;color:#ffe9a8;opacity:0;animation:cd-twinkle var(--d) ease-in-out var(--w) infinite}
+#countdown .num{position:relative;font:400 min(58vw,21rem)/1 'Bangers',Impact,sans-serif;color:#ffe08a;-webkit-text-stroke:4px #2a1250;text-shadow:0 0 30px #ffd45e,0 0 80px #b58cff,6px 6px 0 #7a3dd1;animation:cd-pop .75s ease-out}
+#countdown .caption{position:absolute;bottom:12%;left:0;right:0;text-align:center;font:400 1.5rem 'Special Elite',monospace;color:#e9d6ff;letter-spacing:.08em;animation:cd-twinkle 1.5s ease-in-out infinite}
+#countdown .ring{position:absolute;left:50%;top:50%;width:26vmin;height:26vmin;margin:-13vmin;border:3px solid #ffe08a;border-radius:50%;opacity:0;animation:cd-ring .75s ease-out forwards}
+#countdown .flash{position:absolute;inset:0;background:radial-gradient(circle,#fff,#ffe9a8 40%,#b58cff);opacity:0;pointer-events:none}
+#countdown.boom .flash{animation:cd-flash .7s ease-out}
+#countdown.out{animation:cd-out .4s forwards}
+@keyframes cd-in{from{opacity:0}}
+@keyframes cd-pop{0%{transform:scale(2.4) rotate(-6deg);opacity:0}25%{opacity:1}100%{transform:scale(.85) rotate(2deg)}}
+@keyframes cd-flash{0%{opacity:1}100%{opacity:0}}
+@keyframes cd-out{to{opacity:0;transform:scale(1.3)}}
+@keyframes cd-ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(6);opacity:0}}
+@keyframes cd-twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+
+/* the rules pop-up: sized to the screen so everything is visible at once */
+#rules-modal{border:5px solid var(--yellow);background:var(--black);color:var(--cream);box-shadow:8px 8px 0 var(--red);padding:0;width:min(94vw,640px);max-height:97vh;max-height:97dvh;margin:auto;overflow:hidden}
+#rules-modal[open]{display:flex;flex-direction:column}
+#rules-modal::backdrop{background:rgba(8,2,16,.86);backdrop-filter:blur(3px)}
+#rules-modal .inner{position:relative;display:flex;flex-direction:column;min-height:0;padding:1.2vh 12px 1.6vh}
+#rules-modal .x{position:absolute;top:6px;right:6px;z-index:3;width:38px;height:38px;font:400 1.3rem/1 'Bangers',Impact,sans-serif;background:var(--red);color:var(--yellow);border:3px solid var(--yellow);cursor:pointer}
+#rules-modal #rules{display:flex;flex-direction:column;justify-content:space-between;gap:1.1vh;counter-reset:rule}
+#rules-modal .dur{text-align:center;font-style:italic;color:#ffd9a0;font-size:calc(clamp(.7rem,1.7vh,.9rem)*var(--rs,1));margin:0 0 1vh}
+#rules-title{font:400 clamp(1.6rem,5.2vh,2.8rem)/1 'Bangers',Impact,sans-serif;text-align:center;color:#ffd000;-webkit-text-stroke:2px #140404;text-shadow:3px 3px 0 #e3170a;margin:.4vh 44px 1vh;opacity:0}
+#rules-title.show{animation:rule-slam .6s cubic-bezier(.2,1.4,.4,1) forwards}
+#rules-modal .close-big{display:block;margin:1.2vh auto 0;font-size:1.1rem;padding:3px 20px}
+#rules .rule{counter-increment:rule;position:relative;overflow:visible;padding:.7em .7em .7em 3.6em;animation:none;opacity:0;transform-origin:left center;margin:0;font-size:calc(clamp(.72rem,1.8vh,.98rem)*var(--rs,1));line-height:1.22;border-width:3px;box-shadow:3px 3px 0 var(--red)}
+#rules .rule b{display:block;font-size:1.15em}
+#rules .rule::before{content:counter(rule);position:absolute;left:.45em;top:50%;margin-top:-.75em;width:1.5em;height:1.5em;border-radius:50%;background:#e3170a;color:#ffd000;border:3px solid #140404;font:400 1.5em/1.4em 'Bangers',Impact,sans-serif;text-align:center}
+#rules .rule::after{content:"";position:absolute;inset:-4px;border:4px solid #ffd000;opacity:0;pointer-events:none}
+#rules .rule.show{opacity:1;animation:rule-slam .55s cubic-bezier(.2,1.5,.4,1) forwards}
+#rules .rule.show::after{animation:rule-ring .8s ease-out}
+#rules .rule.show::before{animation:rule-spin .8s ease-out}
+#rules .rule .shine{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#rules .rule .shine::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-20deg)}
+#rules .rule.show .shine::after{animation:rule-shine 1s .25s ease-out}
+#rules .rule.legend{background:linear-gradient(135deg,#fff1d0,#ffd54a 60%,#ff9a1a);box-shadow:0 0 0 3px #140404,0 0 30px #ff7a00,4px 4px 0 #e3170a}
+#rules .rule.legend::before{content:"🏆";background:#ffd000;font-size:1.1em;line-height:1.55em}
+@keyframes rule-slam{0%{opacity:0;transform:translateX(-120%) scale(2) rotate(-6deg)}55%{opacity:1;transform:translateX(2%) scale(.97) rotate(.5deg)}100%{opacity:1;transform:none}}
+@keyframes rule-ring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.18,1.6)}}
+@keyframes rule-spin{from{transform:rotate(-360deg) scale(0)}}
+@keyframes rule-shine{to{left:130%}}
+@media (prefers-reduced-motion:reduce){#countdown{display:none!important}#rules .rule,#rules-title{opacity:1!important;animation:none!important}}
+</style>
+<dialog id="rules-modal" aria-label="De spelregels">
+  <div class="inner">
+    <button class="x" type="button" id="rules-x" aria-label="Sluiten">✕</button>
+    <h2 id="rules-title">DE SPELREGELS</h2>
+    <p class="dur">⏱ Het duurt ongeveer 30 tot 45 minuten, alles bij elkaar.</p>
+    <div id="rules-slot"></div>
+    <button class="btn close-big" type="button" id="rules-close">SLUITEN</button>
+  </div>
+</dialog>
+<script>
+(()=>{
+  const API='https://script.google.com/macros/s/AKfycbzf4xeKRbrvzJhJTNFQfovGG77lmbzHHQz9iyvnLd4jeaIMsBU6urc1UngdUVHqYcvOJA/exec';
+  const $=id=>document.getElementById(id);
+  const form=$('form');
+  if(!form)return;
+  const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}}};
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pause=ms=>new Promise(done=>setTimeout(done,ms));
+  const call=name=>{try{window[name]&&window[name]()}catch{}};
+  const modal=$('rules-modal'),title=$('rules-title');
+  $('rules-slot').append($('rules')); // the rules live inside the pop-up now
+
+  // ---- code entry: name + PIN + secret code ----
+  form.insertAdjacentHTML('afterbegin','<select id="unlock-player" aria-label="Wie ben jij?"><option value="">Laden…</option></select><br><input id="unlock-pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Jouw pincode (4 cijfers)" aria-label="Jouw pincode"><br>');
+  const vaultText=$('vault').querySelector('p');
+  if(vaultText)vaultText.insertAdjacentHTML('beforeend','<br>Alleen voor aangemelde deelnemers.');
+  const select=$('unlock-player');
+  async function post(body){
+    const stop=new AbortController();setTimeout(()=>stop.abort(),15000);
+    const r=await fetch(API,{method:'POST',body:JSON.stringify(body),signal:stop.signal}); // text/plain: no preflight
+    return r.json();
+  }
+  let loaded=0;
+  async function fillNames(){
+    if(Date.now()-loaded<8000)return;loaded=Date.now();
+    const chosen=select.value||store.get('crew-player')||'';
+    try{
+      const d=await post({action:'list'});
+      select.innerHTML='<option value="">Wie ben jij?</option>'+(d.list||[]).map(f=>`<option>${f.player}</option>`).join('');
+      if(!(d.list||[]).length)select.innerHTML='<option value="">Nog niemand aangemeld</option>';
+      select.value=chosen;
+      if(select.value&&select.value==store.get('crew-player')&&!$('unlock-pin').value)$('unlock-pin').value=store.get('crew-pin')||'';
+    }catch{select.innerHTML='<option value="">Lijst laden mislukt</option>';loaded=0}
+  }
+  fillNames();select.addEventListener('focus',fillNames);
+  const say=text=>{$('feedback').textContent=text;$('vault').classList.remove('wrong');void $('vault').offsetWidth;$('vault').classList.add('wrong')};
+
+  // ---- pop-up open / close ----
+  // make everything fit without scrolling: shrink the text a little until it does
+  const fit=()=>{
+    const inner=modal.querySelector('.inner');let scale=1;modal.style.setProperty('--rs',1);
+    while(inner.scrollHeight>modal.clientHeight+1&&scale>.42){scale-=.04;modal.style.setProperty('--rs',scale.toFixed(2))}
+  };
+  addEventListener('resize',()=>{if(modal.open)fit()});
+  const openModal=()=>{
+    if(modal.showModal){if(!modal.open)modal.showModal()}else modal.setAttribute('open','');
+    fit();
+    document.body.style.overflow='hidden';
+  };
+  const closeModal=()=>{
+    if(modal.close)modal.close();else modal.removeAttribute('open');
+    document.body.style.overflow='';
+  };
+  modal.addEventListener('close',()=>{document.body.style.overflow=''});
+  $('rules-x').onclick=$('rules-close').onclick=closeModal;
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal()}); // click on the dark backdrop
+
+  // ---- countdown ----
+  async function countdown(){
+    const cover=document.createElement('div');cover.id='countdown';cover.setAttribute('aria-hidden','true');
+    let stars='';for(let i=0;i<34;i++)stars+=`<span class="star" style="left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${10+Math.random()*22}px;--d:${1.2+Math.random()*1.6}s;--w:${Math.random()*1.5}s">${Math.random()<.5?'✦':'✧'}</span>`;
+    cover.innerHTML=stars+'<div class="num"></div><div class="caption">de kluis gaat open…</div><div class="flash"></div>';
+    document.documentElement.append(cover); // not inside body, which shakes
+    cover.classList.add('on');
+    const num=cover.querySelector('.num');
+    for(const text of ['3','2','1']){
+      num.textContent=text;num.style.animation='none';void num.offsetWidth;num.style.animation='';
+      cover.insertAdjacentHTML('beforeend','<i class="ring"></i>');
+      call('quake');await pause(750);
+    }
+    num.textContent='✨';num.style.animation='none';void num.offsetWidth;num.style.animation='';
+    cover.classList.add('boom');call('quake');call('explode');
+    await pause(350);cover.classList.add('out');await pause(350);cover.remove();
+  }
+
+  // ---- reveal ----
+  async function reveal(){
+    const cards=[...$('rules').querySelectorAll('.rule')];
+    cards.forEach(c=>c.insertAdjacentHTML('beforeend','<span class="shine"></span>'));
+    
+    if(!calm){title.classList.remove('show');cards.forEach(c=>c.classList.remove('show'));await countdown()}
+    openModal();
+    if(calm){title.style.opacity=1;cards.forEach(c=>c.classList.add('show'));return}
+    title.classList.add('show');
+    // the cards slam in with the tune: the last one lands on the final chord (4.95 s after the start)
+    const start=performance.now()-2950;
+    for(let i=0;i<cards.length;i++){
+      const when=i==cards.length-1?4950:3050+i*250;
+      await pause(Math.max(0,when-(performance.now()-start)));
+      cards[i].classList.add('show');call('quake');call('explode');
+      if(i==cards.length-1)for(let k=0;k<3;k++)setTimeout(()=>call('explode'),k*250);
+    }
+  }
+
+  let unlocked=false;
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    const player=select.value,pin=$('unlock-pin').value.trim(),code=$('code').value.trim(),button=form.querySelector('button');
+    if(!player)return say('Eerst even: wie ben jij? Nog niet aangemeld? Doe dat eerst via "Ik durf".');
+    if(!/^\d{4}$/.test(pin))return say('Je pincode bestaat uit 4 cijfers.');
+    if(!code)return say('De geheime code ontbreekt nog.');
+    button.disabled=true;$('feedback').textContent='Controleren…';
+    let d;
+    try{d=await post({action:'rules',player,pin,code})}catch{d=null}
+    button.disabled=false;
+    if(!d)return say('Geen verbinding. Probeer het nog eens.');
+    if(!d.ok)return say(d.reason=='pin'?'Verkeerde pincode. Dit is niet jouw kluis! 🚨':d.reason=='code'?'FOUT! Nieuwsgierig aagje. 🌶️':d.reason=='wait'?'Te vaak geraden. Probeer het over 10 minuten.':'Eerst aanmelden via "Ik durf".');
+    if(unlocked)return;unlocked=true;
+    $('feedback').textContent='';
+    // the rules arrive from the server only now, they are not in the page source
+    $('rules').replaceChildren(...d.rules.map(([head,text])=>{
+      const card=document.createElement('div'),b=document.createElement('b');
+      card.className='rule';b.textContent=head;card.append(b,text);return card;
+    }));
+    // tidy up: the page gets short again
+    for(const id of ['courage','join'])$(id)&&$(id).closest('section')&&($(id).closest('section').style.display='none');
+    const vault=$('vault');vault.className='vault open';
+    vault.innerHTML='<span class="lock" aria-hidden="true">🔓</span><p>De spelregels zijn ontgrendeld.</p><button class="btn" type="button" id="rules-again">📜 SPELREGELS LEZEN</button>'+($('join')?'<button class="btn secondary" type="button" id="edit-fighter">✏️ PAS MIJN VECHTER AAN</button>':'');
+    $('rules-again').onclick=openModal;
+    if($('edit-fighter'))$('edit-fighter').onclick=()=>$('join').click();
+    const h=vault.closest('section').querySelector('h2');if(h)h.textContent='ONTGRENDELD 🔓';
+    call('unlockMusic');
+    reveal();
+  };
+})();
+</script>
+<!-- FINALE: end -->
 <script src="fighters.js"></script>
 </body>
 </html>

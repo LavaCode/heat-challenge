@@ -1,9 +1,10 @@
 /* Challengers: rotating code names + character creator */
 (()=>{
+// Google Apps Script web app that stores the fighters
 const API='https://script.google.com/macros/s/AKfycbzf4xeKRbrvzJhJTNFQfovGG77lmbzHHQz9iyvnLd4jeaIMsBU6urc1UngdUVHqYcvOJA/exec';
 
-const PLAYERS=['Kasper','Tom','Wesley','Michelle','Leonie','Menno','Merel','Jeroen','Jesse','Charlotte'];
-const NAMES=[['SWEATY','BALLS?'],['ROLLS ON','FIRE?'],['EXPLOSIVE','PACKAGE?']];
+const PLAYERS=['Kasper','Wesley','Michelle','Leonie','Menno','Merel','Jeroen','Jesse','Charlotte'];
+const NAMES=[['SWEATY','BALLS'],['ROLLS ON','FIRE'],['EXPLOSIVE','PACKAGE']];
 // New choices can be added at the END of a list; saved fighters keep working
 const OPTIONS={
   gender:['Man','Vrouw'],
@@ -20,13 +21,14 @@ const OPTIONS={
 const LABELS={gender:'Versie',skin:'Huid',hair:'Kapsel',color:'Haarkleur',face:'Gezicht',outfit:'Outfit',hat:'Hoofd',item:'Attribuut',bg:'Decor',motto:'Lijfspreuk'};
 const BACKGROUNDS=[['#ffd000','#ff7a00','#a80d03'],['#ff7a00','#c8190f','#2a0303'],['#e8fbff','#5cc8f0','#123a78'],['#f2ff8a','#5fd12a','#0d3b12'],['#ff5fd2','#7a2bd9','#140a33']];
 
+/* ---------- always start at the top ---------- */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-  const toTop=()=>scrollTo(0,0);
-  toTop();
-  addEventListener('load',()=>setTimeout(toTop,0));
-  addEventListener('pageshow',toTop);
-  document.getElementById('enter')?.addEventListener('click',toTop);
-  
+const toTop=()=>scrollTo(0,0);
+toTop();
+addEventListener('load',()=>setTimeout(toTop,0));
+addEventListener('pageshow',toTop);
+document.getElementById('enter')?.addEventListener('click',toTop);
+
 /* ---------- rotating code name ---------- */
 const title=document.querySelector('h1');
 let current=0,size=0;
@@ -219,6 +221,7 @@ dialog.innerHTML=`<button id="crew-close" aria-label="Sluiten">✕</button>
 <button class="btn" id="crew-save">🔥 IK DAAG UIT</button>
 <p class="crew-message" id="crew-message" aria-live="polite"></p></div>`;
 
+// the poster button only shows for the host: add ?host to the link
 if(new URLSearchParams(location.search).has('host')){
   const b=document.createElement('button');b.className='btn';b.id='crew-poster';b.textContent='🖼️ Download groepsposter';b.style.marginTop='24px';
   b.onclick=async()=>{b.disabled=true;try{await downloadPoster()}catch{b.textContent='Mislukt, probeer opnieuw'}b.disabled=false};
@@ -226,7 +229,8 @@ if(new URLSearchParams(location.search).has('host')){
 }
 const join=document.getElementById('join');
 const footer=document.querySelector('footer');
-if(join)join.closest('section').after(section);else if(footer)footer.before(section);else document.body.append(section);
+const loserSection=document.getElementById('tom'); // Tom comes first, then the challengers
+if(loserSection)loserSection.after(section);else if(join)join.closest('section').after(section);else if(footer)footer.before(section);else document.body.append(section);
 document.body.append(dialog);
 const $=id=>document.getElementById(id);
 function openCreator(){
@@ -295,9 +299,10 @@ async function downloadPoster(){
   if(!fighters.length)return;
   if(document.fonts)await document.fonts.load('80px Bangers').catch(()=>{});
   const cards=await Promise.all(fighters.map(makeCard));
+  let podium=[];try{podium=((await (await fetch(API,{method:'POST',body:JSON.stringify({action:'scores'})})).json()).scores||[]).slice(0,3)}catch{} // top 3 of the dodge game
   const cols=Math.ceil(Math.sqrt(cards.length)),rows=Math.ceil(cards.length/cols);
   const w=540,h=750,gap=30,top=300;
-  const c=document.createElement('canvas');c.width=cols*(w+gap)+gap;c.height=top+rows*(h+gap)+gap+60;
+  const c=document.createElement('canvas');c.width=cols*(w+gap)+gap;c.height=top+rows*(h+gap)+gap+60+(podium.length?420:0);
   const g=c.getContext('2d');
   g.fillStyle='#140404';g.fillRect(0,0,c.width,c.height);
   g.fillStyle='#e3170a44';
@@ -311,6 +316,20 @@ async function downloadPoster(){
     const x=(c.width-inRow*(w+gap)+gap)/2+(i%cols)*(w+gap),y=top+row*(h+gap);
     g.drawImage(card,x,y,w,h);g.strokeStyle='#ffd000';g.lineWidth=8;g.strokeRect(x,y,w,h);
   });
+  if(podium.length){
+    // bottom of the poster: the podium of the dodge game
+    const base=top+rows*(h+gap)+gap;
+    write('TOP 3 · RED TOM',base+110,110,'#ffd000');
+    const colors=['#ffd000','#d6d6d6','#d98b3a'],colW=c.width/podium.length;
+    podium.forEach((r,i)=>{
+      const x=colW*i+colW/2,y=base+230;
+      g.fillStyle=colors[i];g.strokeStyle='#140404';g.lineWidth=10;g.beginPath();g.arc(x,y,70,0,Math.PI*2);g.fill();g.stroke();
+      g.fillStyle='#140404';g.font='90px Bangers,Impact,sans-serif';g.fillText(String(i+1),x,y+32);
+      const writeAt=(text,y2,size,color)=>{g.font=`${size}px Bangers,Impact,sans-serif`;while(g.measureText(text).width>colW-40&&size>20){size-=4;g.font=`${size}px Bangers,Impact,sans-serif`}g.lineWidth=size/6;g.strokeStyle='#e3170a';g.strokeText(text,x,y2);g.fillStyle=color;g.fillText(text,x,y2)};
+      writeAt(r.player==='Tom'?'Mr. Tom':r.player,y+150,70,'#fff1d0');
+      writeAt(r.best+' ontweken',y+205,44,'#ffd000');
+    });
+  }
   savePng(c,'uitdagers-poster.png');
 }
 
@@ -342,7 +361,7 @@ function choose(){
   $('crew-save').textContent=f?'✏️ WIJZIG MIJN VECHTER':'🔥 IK DAAG UIT';
   $('crew-message').textContent=f?`${f.player} is al aangemeld. Ben jij dat? Vul je pincode in om te wijzigen.`:'';
 }
-function update(list){fighters=list;showList(list);fillPlayers()}
+function update(list){fighters=list;showList(list);fillPlayers();window.crewList=list;dispatchEvent(new CustomEvent('crew-update',{detail:list}))}
 $('crew-player').onchange=choose;
 
 async function call(body){
